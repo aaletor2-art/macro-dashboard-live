@@ -454,55 +454,9 @@
   function planNews(primary,counter){const terms=[primary.market,counter.market,...primary.watch.split(","),...counter.watch.split(",")].map(x=>x.trim().toLowerCase());const relevant=(hosted.news||[]).filter(item=>terms.some(term=>term.length>3&&item.title?.toLowerCase().includes(term)));return [...relevant,...(hosted.news||[]).filter(item=>!relevant.includes(item))].slice(0,5);}
 
   function renderTradingPlan() {
-    const assetSelect = document.getElementById("plan-asset");
-    const countrySelect = document.getElementById("plan-country");
-    const counterSelect = document.getElementById("plan-counter-country");
-    if (!assetSelect || !countrySelect || !counterSelect) return;
-    if (!assetSelect.dataset.bound) {
-      assetSelect.innerHTML = (live.markets || []).map(row => `<option value="${row.symbol}">${row.asset}</option>`).join("") || `<option>Waiting for live markets…</option>`;
-      countrySelect.innerHTML = markets.map(row => `<option value="${encodeURIComponent(row.market)}">${flags[row.market] || "🌍"} ${row.market}</option>`).join("");
-      counterSelect.innerHTML = markets.map(row => `<option value="${encodeURIComponent(row.market)}">${flags[row.market] || "🌍"} ${row.market}</option>`).join("");
-      document.getElementById("indicator-checklist").innerHTML = planIndicators.map(([id,label,points]) => `<label class="indicator-row"><input type="checkbox" data-indicator="${id}"><span>${label}</span><span>${points} pt${points===1?"":"s"}</span></label>`).join("");
-      assetSelect.addEventListener("change",()=>{const [primary,counter]=assetCountryPair(assetSelect.value);countrySelect.value=encodeURIComponent(primary);counterSelect.value=encodeURIComponent(counter);renderTradingPlan();});
-      [countrySelect,counterSelect,document.getElementById("plan-direction")].forEach(input => input.addEventListener("change", renderTradingPlan));
-      document.querySelectorAll("[data-indicator]").forEach(input => input.addEventListener("change", renderTradingPlan));
-      const [initialPrimary,initialCounter]=assetCountryPair(assetSelect.value);countrySelect.value=encodeURIComponent(initialPrimary);counterSelect.value=encodeURIComponent(initialCounter);
-      assetSelect.dataset.bound="true";
-    } else if (assetSelect.options.length <= 1 && live.markets?.length) {
-      assetSelect.innerHTML = live.markets.map(row => `<option value="${row.symbol}">${row.asset}</option>`).join("");
-      const [primary,counter]=assetCountryPair(assetSelect.value);countrySelect.value=encodeURIComponent(primary);counterSelect.value=encodeURIComponent(counter);
+    if (location.pathname.replace(/\/$/,"") === "/trading-plan") {
+      window.dispatchEvent(new Event("macro:plan"));
     }
-    const item = (live.markets || []).find(row => row.symbol === assetSelect.value) || live.markets?.[0];
-    const countryName = decodeURIComponent(countrySelect.value || "United Kingdom");
-    const country = markets.find(row => row.market === countryName) || markets[0];
-    const counterName=decodeURIComponent(counterSelect.value||"United States"), counter=markets.find(row=>row.market===counterName)||markets[1];
-    const direction = document.getElementById("plan-direction").value;
-    const activePoints = [...document.querySelectorAll("[data-indicator]:checked")].reduce((sum,input) => sum + (planIndicators.find(([id])=>id===input.dataset.indicator)?.[2] || 0),0);
-    const maxPoints = planIndicators.reduce((sum,item)=>sum+item[2],0);
-    const technicalScore = clamp((activePoints/maxPoints)*100);
-    const real = realRateFor(country);
-    const tiltFor=market=>{let score=0,marketReal=realRateFor(market);if(/hawk|hike|restrict/i.test(market.bias))score+=15;if(/easing|support|cool/i.test(`${market.bias} ${market.temp}`))score-=15;if(marketReal!=null)score+=marketReal>0?8:-8;if(market.inflation>5)score+=7;return score;};
-    const macroTilt = tiltFor(country)-tiltFor(counter);
-    const fundamentalScore = clamp(50 + (direction === "Buy" ? macroTilt : -macroTilt));
-    const combined = clamp(technicalScore*.6 + fundamentalScore*.4);
-    document.getElementById("point-total").textContent=`${activePoints} / ${maxPoints} points`;
-    document.getElementById("technical-score").textContent=`${technicalScore}/100`;
-    document.getElementById("fundamental-score").textContent=`${fundamentalScore}/100`;
-    document.getElementById("combined-score").textContent=combined;
-    document.getElementById("conviction-label").textContent=conviction(combined);
-    document.getElementById("fundamental-country").textContent=`${country.market} context`;
-    const rateDiff=country.rate==null||counter.rate==null?null:country.rate-counter.rate, realDiff=realRateFor(country)==null||realRateFor(counter)==null?null:realRateFor(country)-realRateFor(counter), news=planNews(country,counter);
-    document.getElementById("plan-relative-macro").innerHTML=`<section class="relative-rate-card"><span class="eyebrow">INTEREST-RATE COMPARISON</span><h3>${flags[country.market]||"🌍"} ${country.market} versus ${flags[counter.market]||"🌍"} ${counter.market}</h3><div class="rate-versus"><div class="rate-country"><span>${country.market}</span><strong>${pct(country.rate)}</strong><small>Real rate ${pct(realRateFor(country))} · ${country.bias}</small></div><div class="rate-differential"><strong>${rateDiff==null?"n/a":`${rateDiff>=0?"+":""}${number(rateDiff)} pp`}</strong><small>nominal differential<br>${realDiff==null?"n/a":`${realDiff>=0?"+":""}${number(realDiff)} pp real`}</small></div><div class="rate-country"><span>${counter.market}</span><strong>${pct(counter.rate)}</strong><small>Real rate ${pct(realRateFor(counter))} · ${counter.bias}</small></div></div><p class="rate-comparison-note">A positive differential can support the primary currency, but only when inflation credibility, growth and risk sentiment agree.</p></section><section class="plan-news-card"><span class="eyebrow">NEWS CHECK</span><h3>Latest themes affecting this pair</h3><ol class="plan-news-list">${news.map(item=>`<li><a href="${item.url}" target="_blank" rel="noopener"><span>${item.source||"Source"}</span>${item.title}</a></li>`).join("")||"<li>No hosted headlines available; check the country news pages before entry.</li>"}</ol></section>`;
-    const edge=fundamentalScore>=60?`${direction} fundamentals supportive`:fundamentalScore<=40?`${direction} fundamentals opposed`:"Fundamentals broadly balanced";
-    document.getElementById("plan-fundamental-banner").innerHTML=`<div><span>KEY FUNDAMENTAL VIEW</span><strong>${flags[country.market]||"🌍"} ${country.market}: ${edge}</strong><small>${country.bias} · ${country.watch}</small></div><div><span>INFLATION</span><strong>${pct(country.inflation)}</strong><small>${country.temp} regime</small></div><div><span>REAL RATE</span><strong>${pct(real)}</strong><small>Currency support gauge</small></div><div><span>NEXT EVENT RISK</span><strong>${hosted.calendarLines?.some(line=>line[0]===latestIndicator(country.market)?.currency)?"On calendar":"Check manually"}</strong><small><a href="/calendar?country=${encodeURIComponent(country.market)}">Open calendar →</a></small></div>`;
-    document.getElementById("fundamental-read").innerHTML=`<div class="read-cell"><span>INFLATION</span><strong>${pct(country.inflation)}</strong><small>${country.temp} regime</small></div><div class="read-cell"><span>POLICY RATE</span><strong>${pct(country.rate)}</strong><small>${country.bias}</small></div><div class="read-cell"><span>RATE DIFFERENTIAL</span><strong>${rateDiff==null?"n/a":`${rateDiff>=0?"+":""}${number(rateDiff)} pp`}</strong><small>Versus ${counter.market}</small></div><div class="read-cell"><span>REAL RATE</span><strong>${pct(real)}</strong><small>Real differential ${realDiff==null?"n/a":`${number(realDiff)} pp`}</small></div><div class="read-cell"><span>PRESSURE</span><strong>${country.pressure}/100</strong><small>${country.watch}</small></div><div class="read-cell"><span>DIRECTIONAL SCORE</span><strong>${fundamentalScore}/100</strong><small>${direction} rule result</small></div>`;
-    const bb=item?.technical?.bollinger, stoch=item?.technical?.stochastic;
-    document.getElementById("technical-read").innerHTML=`<div class="read-cell"><span>BB POSITION</span><strong>${bb?.position || "Waiting"}</strong><small>20-period, 2 standard deviations</small></div><div class="read-cell"><span>BB MIDDLE</span><strong>${number(bb?.middle,5)}</strong><small>Upper ${number(bb?.upper,5)} · Lower ${number(bb?.lower,5)}</small></div><div class="read-cell"><span>STOCHASTIC</span><strong>${stoch?.state || "Waiting"}</strong><small>%K ${number(stoch?.k,1)} · %D ${number(stoch?.d,1)}</small></div>`;
-    document.getElementById("plan-price").textContent=item?`${number(item.price,item.price>100?2:5)}`:"—";
-    const change=document.getElementById("plan-change");change.textContent=item?`${item.changePct>=0?"+":""}${number(item.changePct)}%`:"—";change.className=`badge ${!item||Math.abs(item.changePct||0)<.01?"flat":item.changePct>0?"up":"down"}`;
-    document.getElementById("plan-refresh").textContent=live.generatedAt?`Live ${new Date(live.generatedAt).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}`:"Hosted fallback";
-    drawPlanChart(item);
-    bindTradeSheet();
   }
 
   function whyItMatters(title) {

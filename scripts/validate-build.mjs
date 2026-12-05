@@ -30,3 +30,6 @@ for (const requiredText of ["data-page=\"countries\"", "data-page=\"country\"", 
 }
 
 console.log(`Static dashboard ready with ${snapshot.assets.length} market rows.`);
+
+await fs.mkdir("public/desk", {recursive:true});
+await fs.copyFile("node_modules/exceljs/dist/exceljs.min.js","public/desk/exceljs.min.js");

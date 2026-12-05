@@ -314,7 +314,7 @@
       input, select { width: 100%; }
     }
   </style>
-</head>
+<link rel="stylesheet" href="/desk/plan.css"></head>
 <body>
   <header>
     <div class="topbar">
@@ -598,44 +598,31 @@
     </section>
 
     <section id="trading-plan-page" class="page" data-page="trading-plan">
-      <div class="plan-header">
-        <div><span class="eyebrow">LAT TRADING PLAN · RULE-BASED</span><h2>Trade setup: fundamentals first, entry second</h2><p>Start with the country’s inflation, rates, growth pressure and next event. Then use Bollinger Bands, stochastic and your point system to confirm timing. Nothing on this page uses generative AI.</p></div>
-        <span class="source-chip" id="plan-refresh">Connecting live feed…</span>
-      </div>
-      <div id="plan-fundamental-banner" class="plan-fundamental-banner"></div>
-      <div class="plan-controls">
-        <label>Market<select id="plan-asset"></select></label>
-        <label>Primary country<select id="plan-country"></select></label>
-        <label>Comparison country<select id="plan-counter-country"></select></label>
-        <label>Direction<select id="plan-direction"><option>Buy</option><option>Sell</option></select></label>
-      </div>
-      <section id="plan-relative-macro" class="plan-relative-macro"></section>
-      <div class="plan-layout">
-        <div class="plan-main">
-          <section class="plan-card chart-card"><div class="plan-card-head"><div><span>LIVE PRICE</span><h3 id="plan-price">—</h3></div><div id="plan-change" class="badge flat">—</div></div><canvas id="plan-chart" width="900" height="320" aria-label="Recent market price chart with Bollinger Bands"></canvas><div class="chart-legend"><span><i class="price-line"></i>Price</span><span><i class="middle-line"></i>20-period mean</span><span><i class="band-line"></i>2σ bands</span></div></section>
-          <section class="plan-card"><div class="plan-card-head"><div><span>TECHNICAL READ</span><h3>Bollinger Bands &amp; stochastic</h3></div><span class="rule-badge">Calculated</span></div><div id="technical-read" class="technical-read"></div></section>
-          <section class="plan-card"><div class="plan-card-head"><div><span>FUNDAMENTALS</span><h3 id="fundamental-country">Country context</h3></div><span class="rule-badge">Sheet data</span></div><div id="fundamental-read" class="fundamental-read"></div></section>
-        </div>
-        <aside class="plan-side">
-          <section class="score-card"><span>COMBINED CONVICTION</span><strong id="combined-score">0</strong><small>/100</small><div id="conviction-label">Waiting for inputs</div><div class="score-breakdown"><span>Technical<strong id="technical-score">0/100</strong></span><span>Fundamental<strong id="fundamental-score">0/100</strong></span></div></section>
-          <section class="plan-card"><div class="plan-card-head"><div><span>POINT SYSTEM</span><h3 id="point-total">0 / 18 points</h3></div></div><div id="indicator-checklist" class="indicator-checklist"></div></section>
-          <section class="plan-card plan-rule"><strong>Decision rule</strong><p>0–4 weak setup · 5–7 watch only · 8–10 trade possible · 11+ strong confluence. Combined conviction uses 60% technical and 40% fundamental evidence.</p></section>
-        </aside>
-      </div>
+      <div class="plan-header"><div><span class="eyebrow">LAT TRADING PLAN</span><h2>Trading plan</h2><p>Research the catalyst, test the setup and review the outcome.</p></div><a class="desk-button" href="#saved-trades">Open journal</a></div>
+      <nav class="desk-tabs" aria-label="Trading plan sections"><a href="#chart-study">Chart study</a><a href="#macro-study">Fundamentals &amp; news</a><a href="#trade-sheet-builder">Trade ticket</a><a href="#saved-trades">Journal</a></nav>
+      <section id="chart-study" class="plan-card"><div class="desk-line"><div><span class="eyebrow">CHART STUDY</span><h3>Four-hour price action</h3></div><label>Market<select id="plan-asset"></select></label><button id="study-refresh">Refresh candles</button></div>
+      <p id="feed-status" role="status">Checking source…</p><canvas id="plan-chart" width="900" height="320" aria-label="Candle chart, moving Bollinger Bands and RSI panel"></canvas>
+      <label class="desk-range">Replay through <input id="history-cursor" type="range" min="0" max="0" value="0"></label><div id="bar-read"></div>
+      <details open><summary>Forecast distribution in 3D</summary><div class="desk-line"><label>Horizon<select id="horizon"><option value="3">3 bars</option><option value="6" selected>6 bars</option><option value="12">12 bars</option></select></label><label>Rotate<input id="rotate" type="range" min="-50" max="50" value="18"></label></div><canvas id="scenario-chart" width="900" height="285" aria-label="Projected price by horizon and historical percentile. Drag to rotate."></canvas><p id="scenario-read"></p><small>At each horizon the surface applies the 10th, 25th, 50th, 75th and 90th percentiles of past overlapping returns to the selected close. The sample ends at the replay cursor. Historical dispersion is a scenario estimate, with no guarantee of future coverage.</small></details>
+      <details open><summary>RSI and Bollinger Band rules</summary><p><b>Bollinger Bands (20, 2).</b> The centre is the average of 20 closes. The outer bands are two standard deviations away. A touch shows where price sits within recent volatility. In a strong trend price can follow the band for several bars.</p><p><b>Wilder RSI (14).</b> Above 70 or below 30 flags unusually strong or weak momentum. For your 4H reversal setup, mark support or resistance first, look for a rejection back inside the band and check whether RSI turns with price. A lower price low and higher RSI low suggest bullish divergence. Reverse that sequence for bearish divergence.</p><p><b>Entry and invalidation.</b> Record the rejection candle. For a long, watch its high for confirmation and its low for invalidation. Reverse those levels for a short. A band touch or RSI threshold alone is insufficient.</p><a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/RSI" target="_blank" rel="noopener">RSI reference ↗</a></details><button id="capture-study">Attach current analysis to ticket</button></section>
+      <section class="plan-card" id="macro-study"><div class="desk-line"><div><span class="eyebrow">FUNDAMENTALS</span><h3>Releases and market news</h3></div><label>Economy<select id="plan-country"></select></label><button id="refresh-macro">Refresh research</button></div><div id="macro-read" aria-live="polite"></div><h3>News briefing</h3><div id="desk-news" aria-live="polite">Checking publishers…</div></section>
       <section class="trade-sheet-builder" id="trade-sheet-builder">
-        <div class="trade-sheet-head"><div><span class="eyebrow">EDITABLE LAT TRADE SHEET</span><h2>Turn this setup into your macro trade plan</h2><p>Auto-fill the rule-based macro evidence, add your own reasoning and charts, then print or download an editable Word document.</p></div><div class="trade-sheet-actions"><button id="trade-autofill">Auto-fill macro logic</button><button id="trade-print">Print sheet</button><button id="trade-download" class="primary">Download Word</button></div></div>
+        <div class="trade-sheet-head"><div><span class="eyebrow">TRADE TICKET</span><h2>Execution and review</h2></div><div class="trade-sheet-actions"><button id="new-ticket">New ticket</button><button id="save-ticket">Save trade</button><button id="ticket-pdf">Download PDF</button><button id="ticket-print">Print</button></div></div>
+        <p id="ticket-status" role="status"></p><div class="trade-form-grid"><label>Instrument<input id="ticket-symbol" placeholder="e.g. GBP/USD"></label><label>Direction<select id="plan-direction"><option>Buy</option><option>Sell</option></select></label></div>
         <div class="trade-form-grid">
-          <label>Name<input id="trade-name" value="Alexander Aletor"></label><label>Chart period<input id="trade-chart-period" placeholder="e.g. 4 hour"></label><label>Expected duration<input id="trade-duration" placeholder="e.g. 2–3 days"></label><label>Initial risk<input id="trade-risk" placeholder="£ or %"></label><label>Initial reward<input id="trade-reward" placeholder="£ or %"></label><label>Initial RRR<input id="trade-rrr" placeholder="e.g. 1:2"></label>
+          <label>Name<input id="trade-name"></label><label>Chart period<input id="trade-chart-period" placeholder="e.g. 4 hour"></label><label>Expected duration<input id="trade-duration" placeholder="e.g. 2–3 days"></label><label>Initial risk<input id="trade-risk" placeholder="£ or %"></label><label>Initial reward<input id="trade-reward" placeholder="£ or %"></label><label>Initial RRR<input id="trade-rrr" placeholder="e.g. 1:2"></label>
           <label>Entry date<input id="trade-date" type="date"></label><label>Entry time<input id="trade-time" type="time"></label><label>Lot size<input id="trade-lot" inputmode="decimal"></label><label>Entry price<input id="trade-entry" inputmode="decimal"></label><label>Stop loss<input id="trade-stop" inputmode="decimal"></label><label>Target<input id="trade-target" inputmode="decimal"></label>
         </div>
         <div class="trade-writing-grid">
-          <label class="macro-logic-field">Macro logic <small>Country conditions → relative currency view → trade direction → invalidation</small><textarea id="trade-macro-logic" rows="8" placeholder="Use Auto-fill, then edit this into your own argument."></textarea></label>
+          <label class="macro-logic-field">Macro logic <small>Country conditions → relative currency view → trade direction → invalidation</small><textarea id="trade-macro-logic" rows="8" placeholder="Record the catalyst, source and what would invalidate your view."></textarea></label>
           <label>Set-up (fundamental)<textarea id="trade-fundamental" rows="5"></textarea></label><label>Set-up (technical)<textarea id="trade-technical" rows="5"></textarea></label><label>Trigger<textarea id="trade-trigger" rows="4"></textarea></label><label>Execution<textarea id="trade-execution" rows="4"></textarea></label><label>Reason for stop loss<textarea id="trade-stop-reason" rows="4"></textarea></label><label>Reason for target<textarea id="trade-target-reason" rows="4"></textarea></label><label>In-trade management<textarea id="trade-management" rows="5"></textarea></label><label>Reason for exit<textarea id="trade-exit-reason" rows="5"></textarea></label><label>Lessons learned<textarea id="trade-lessons" rows="5"></textarea></label>
         </div>
-        <div class="trade-form-grid trade-exit-fields"><label>Actual duration (hours)<input id="trade-actual-duration" inputmode="decimal"></label><label>Exit date<input id="trade-exit-date" type="date"></label><label>Exit time<input id="trade-exit-time" type="time"></label><label>Exit price<input id="trade-exit-price" inputmode="decimal"></label><label>Pips<input id="trade-pips" inputmode="decimal"></label><label>Profit / loss (£)<input id="trade-pnl" inputmode="decimal"></label></div>
+        <details id="setup-review"><summary>RSI and Bollinger setup checklist</summary><div id="setup-checks" class="trade-form-grid"></div><p id="setup-result"></p><label>Setup assessment<textarea id="trade-assessment" readonly></textarea></label></details>
+        <div class="trade-form-grid trade-exit-fields"><label>Actual duration (hours)<input id="trade-actual-duration" inputmode="decimal"></label><label>Exit date<input id="trade-exit-date" type="date"></label><label>Exit time<input id="trade-exit-time" type="time"></label><label>Exit price<input id="trade-exit-price" inputmode="decimal"></label><label>Pips<input id="trade-pips" inputmode="decimal"></label><label>Net realised P&amp;L (£, after fees)<input id="trade-pnl" inputmode="decimal"></label></div>
         <div class="trade-upload-grid"><label>Entry chart<input id="trade-image-entry" type="file" accept="image/*"><span id="trade-preview-entry">Add image</span></label><label>Management chart<input id="trade-image-management" type="file" accept="image/*"><span id="trade-preview-management">Add image</span></label><label>Exit chart<input id="trade-image-exit" type="file" accept="image/*"><span id="trade-preview-exit">Add image</span></label></div>
-        <p class="trade-sheet-note">The downloaded .doc is editable in Microsoft Word. Verify live prices and economic data before placing a trade.</p>
+        <p class="trade-sheet-note">For a closed trade, enter its exit date, time, price and net P&amp;L. Zero records a break-even result.</p>
       </section>
+      <section id="saved-trades" class="plan-card"><div class="desk-line"><div><span class="eyebrow">TRADE JOURNAL</span><h3>Saved trades</h3></div><button id="statement-xlsx">Excel statement · all trades</button></div><p>Tickets and chart images are stored in this browser on this device. The Excel statement contains trade records and notes. Download individual PDFs to retain chart evidence.</p><p id="journal-totals"></p><div class="desk-scroll"><table><thead><tr><th>Entry</th><th>Instrument</th><th>Side</th><th>Status</th><th>Net GBP</th><th>Ticket</th></tr></thead><tbody id="ticket-list"></tbody></table></div></section>
     </section>
 
     <section id="updates-page" class="page" data-page="updates">
@@ -1089,5 +1076,6 @@
     loadHostedDailyData();
   </script>
   <script src="/app-enhancements.js?v=20260811-4"></script>
+<script type="module" src="/desk/plan.js"></script>
 </body>
 </html>

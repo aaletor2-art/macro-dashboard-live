@@ -1,0 +1,54 @@
+const symbols = new Set(("AUDUSD=X CAD=X CHF=X EURUSD=X GBPUSD=X JPY=X NZDUSD=X DX-Y.NYB GC=F SI=F CL=F BZ=F NG=F HG=F ZC=F ZW=F ZS=F KC=F CC=F CNY=X INR=X KRW=X TWD=X SGD=X HKD=X BRL=X MXN=X NGN=X ZAR=X EGP=X KES=X GHS=X MAD=X AOA=X ETB=X XOF=X RWF=X ^GSPC ^IXIC ^GDAXI ^FTSE ^RUT").split(" "));
+const inverted = symbol => symbol.endsWith("=X") && !symbol.endsWith("USD=X");
+const feeds = [
+  ["Bank of England","https://www.bankofengland.co.uk/rss/news"],
+  ["Federal Reserve","https://www.federalreserve.gov/feeds/press_all.xml"],
+  ["ECB","https://www.ecb.europa.eu/rss/press.html"],
+  ["BBC Business","https://feeds.bbci.co.uk/news/business/rss.xml"]
+];
+const stamp = () => new Date().toISOString();
+async function read(url) {
+  const r = await fetch(url,{headers:{"user-agent":"MacroDesk/1.0","accept":"*/*"},signal:AbortSignal.timeout(8500)});
+  if(!r.ok) throw Error("Source unavailable");
+  return r;
+}
+export function fourHour(data,symbol,now=Date.now()/1000) {
+  const q=data.indicators.quote[0], bins=new Map();
+  for(const [i,t] of data.timestamp.entries()){
+    const raw=[q.open[i],q.high[i],q.low[i],q.close[i]];
+    if(!raw.every(n=>Number.isFinite(n)&&n>0)||t+3600>now) continue;
+    const [o,h,l,c]=raw,values=inverted(symbol)?[1/o,1/l,1/h,1/c]:raw;
+    const start=Math.floor(t/14400)*14400;
+    if(start+14400>now)continue;
+    const b=bins.get(start);
+    if(b){b[2]=Math.max(b[2],values[1]);b[3]=Math.min(b[3],values[2]);b[4]=values[3];}
+    else bins.set(start,[start,...values]);
+  }
+  return [...bins.values()].sort((a,b)=>a[0]-b[0]).slice(-360);
+}
+const plain = v => String(v||"").replace(/<!\[CDATA\[|\]\]>/g,"").replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\s+/g," ").trim();
+const tag = (s,k)=>plain(s.match(new RegExp("<"+k+"(?:\\s[^>]*)?>([\\s\\S]*?)</"+k+">","i"))?.[1]);
+async function stories([publisher,url]){
+  const xml=await (await read(url)).text();
+  return [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].slice(0,12).flatMap(([,s])=>{
+    const title=tag(s,"title"),link=tag(s,"link"),time=Date.parse(tag(s,"pubDate")||tag(s,"dc:date"));
+    return title&&/^https?:\/\//.test(link)&&Number.isFinite(time)?[{publisher,title,link,date:new Date(time).toISOString(),summary:tag(s,"description").slice(0,650)}]:[];
+  });
+}
+export default async function handler(req,res){
+  res.setHeader("Cache-Control","public,s-maxage=300,stale-while-revalidate=300");
+  try{
+    if(req.query.view==="news"){
+      const result=await Promise.allSettled(feeds.map(stories));
+      const items=result.flatMap(x=>x.status==="fulfilled"?x.value:[]).sort((a,b)=>b.date.localeCompare(a.date));
+      return res.status(items.length?200:503).json({items,checked:stamp(),available:result.filter(x=>x.status==="fulfilled"&&x.value.length).length});
+    }
+    const symbol=String(req.query.symbol||"GBPUSD=X");
+    if(!symbols.has(symbol))return res.status(400).json({error:"Select a supported chart market."});
+    const url="https://query1.finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(symbol)+"?interval=1h&range=3mo";
+    const data=(await (await read(url)).json()).chart?.result?.[0];
+    const bars=fourHour(data,symbol);
+    if(bars.length<20)throw Error();
+    return res.json({symbol,bars,checked:stamp(),source:"Yahoo Finance",inverted:inverted(symbol),url:"https://finance.yahoo.com/quote/"+encodeURIComponent(symbol)+"/history/"});
+  }catch{return res.status(503).json({error:"The upstream feed is unavailable."});}
+}
