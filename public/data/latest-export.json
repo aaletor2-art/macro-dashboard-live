@@ -1,196 +1,196 @@
 {
-  "date": "2026-12-10",
-  "filename": "macro_daily_export_2026-12-10.xlsx",
-  "href": "/daily_exports/macro_daily_export_2026-12-10.xlsx",
-  "generatedAt": "2026-12-10T06:13:10.391Z",
+  "date": "2026-12-11",
+  "filename": "macro_daily_export_2026-12-11.xlsx",
+  "href": "/daily_exports/macro_daily_export_2026-12-11.xlsx",
+  "generatedAt": "2026-12-11T08:01:20.094Z",
   "assets": [
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "asset": "Australian Dollar",
       "symbol": "AUDUSD=X",
       "convention": "USD per 1 AUD",
-      "open": 0.6600660085678101,
-      "close": 0.6593261361122131,
-      "move": -0.0007398724555969238,
-      "pctMove": -0.0011209067668888073
+      "open": 0.6504487991333008,
+      "close": 0.6518055200576782,
+      "move": 0.0013567209243774414,
+      "pctMove": 0.0020858227829541054
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "asset": "Canadian Dollar",
       "symbol": "CAD=X",
       "convention": "USD per 1 CAD",
-      "open": 0.6996921094079664,
-      "close": 0.6997410778634919,
-      "move": 0.000048968455525488785,
-      "pctMove": 0.00006998571924299313
+      "open": 0.6943046316396552,
+      "close": 0.6960588895495677,
+      "move": 0.001754257909912571,
+      "pctMove": 0.002526640079830278
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "asset": "Swiss Franc",
       "symbol": "CHF=X",
       "convention": "USD per 1 CHF",
-      "open": 1.1723054388975538,
-      "close": 1.173832923403158,
-      "move": 0.0015274845056041375,
-      "pctMove": 0.001302974851878691
+      "open": 1.1570994138850004,
+      "close": 1.162587948296027,
+      "move": 0.005488534411026702,
+      "pctMove": 0.00474335596852371
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "asset": "Euro",
       "symbol": "EURUSD=X",
       "convention": "USD per 1 EUR",
-      "open": 1.089561939239502,
-      "close": 1.0886130332946777,
-      "move": -0.0009489059448242188,
-      "pctMove": -0.0008709059215913362
+      "open": 1.076774001121521,
+      "close": 1.081548810005188,
+      "move": 0.004774808883666992,
+      "pctMove": 0.00443436494444871
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "asset": "British Pound",
       "symbol": "GBPUSD=X",
       "convention": "USD per 1 GBP",
-      "open": 1.3049207925796509,
-      "close": 1.3036959171295166,
-      "move": -0.0012248754501342773,
-      "pctMove": -0.000938658849716778
+      "open": 1.2913223505020142,
+      "close": 1.294783353805542,
+      "move": 0.003461003303527832,
+      "pctMove": 0.002680200882593242
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "asset": "Japanese Yen",
       "symbol": "JPY=X",
       "convention": "USD per 1 JPY",
-      "open": 0.006210755725658895,
-      "close": 0.006213148066440183,
-      "move": 0.0000023923407812881034,
-      "pctMove": 0.0003851931853324775
+      "open": 0.006190838530072601,
+      "close": 0.006203512231433716,
+      "move": 0.00001267370136111539,
+      "pctMove": 0.0020471703953433007
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "asset": "New Zealand Dollar",
       "symbol": "NZDUSD=X",
       "convention": "USD per 1 NZD",
-      "open": 0.5435078144073486,
-      "close": 0.5425641536712646,
-      "move": -0.0009436607360839844,
-      "pctMove": -0.0017362413401782462
+      "open": 0.5357047319412231,
+      "close": 0.5385609865188599,
+      "move": 0.0028562545776367188,
+      "pctMove": 0.005331770296832294
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "asset": "US Dollar Index",
       "symbol": "DX-Y.NYB",
       "convention": "Index points",
-      "open": 104.70099639892578,
-      "close": 104.63600158691406,
-      "move": -0.06499481201171875,
-      "pctMove": -0.0006207659358281603
+      "open": 105.63300323486328,
+      "close": 105.26599884033203,
+      "move": -0.36700439453125,
+      "pctMove": -0.0034743345667760384
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "asset": "Gold",
       "symbol": "GC=F",
       "convention": "USD futures price",
-      "open": 3857.699951171875,
-      "close": 3804,
-      "move": -53.699951171875,
-      "pctMove": -0.013920199043879089
+      "open": 3704.89990234375,
+      "close": 3715.800048828125,
+      "move": 10.900146484375,
+      "pctMove": 0.002942089333501041
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "asset": "Silver",
       "symbol": "SI=F",
       "convention": "USD futures price",
-      "open": 47.05500030517578,
-      "close": 45.66999816894531,
-      "move": -1.3850021362304688,
-      "pctMove": -0.029433686691064054
+      "open": 43.16999816894531,
+      "close": 43.494998931884766,
+      "move": 0.3250007629394531,
+      "pctMove": 0.007528394179391995
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "asset": "WTI Crude",
       "symbol": "CL=F",
       "convention": "USD futures price",
-      "open": 82.36000061035156,
-      "close": 82.08999633789062,
-      "move": -0.2700042724609375,
-      "pctMove": -0.003278342283389968
+      "open": 81.37000274658203,
+      "close": 78.61000061035156,
+      "move": -2.7600021362304688,
+      "pctMove": -0.033919159924649334
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "asset": "Brent Crude",
       "symbol": "BZ=F",
       "convention": "USD futures price",
-      "open": 88.02999877929688,
-      "close": 87.9800033569336,
-      "move": -0.04999542236328125,
-      "pctMove": -0.0005679361928497828
+      "open": 89.44000244140625,
+      "close": 86.58000183105469,
+      "move": -2.8600006103515625,
+      "pctMove": -0.03197675013733592
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "asset": "Natural Gas",
       "symbol": "NG=F",
       "convention": "USD futures price",
-      "open": 3.677999973297119,
-      "close": 3.680000066757202,
-      "move": 0.002000093460083008,
-      "pctMove": 0.0005437992046231077
+      "open": 4.021999835968018,
+      "close": 4.000999927520752,
+      "move": -0.020999908447265625,
+      "pctMove": -0.005221260393764138
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "asset": "Copper",
       "symbol": "HG=F",
       "convention": "USD futures price",
-      "open": 5.686999797821045,
-      "close": 5.629000186920166,
-      "move": -0.057999610900878906,
-      "pctMove": -0.01019863073023164
+      "open": 5.505499839782715,
+      "close": 5.508999824523926,
+      "move": 0.0034999847412109375,
+      "pctMove": 0.0006357251554018895
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "asset": "Corn",
       "symbol": "ZC=F",
       "convention": "USD futures price",
-      "open": 456,
-      "close": 455.75,
-      "move": -0.25,
-      "pctMove": -0.0005482456140351033
+      "open": 446.5,
+      "close": 443.75,
+      "move": -2.75,
+      "pctMove": -0.006159014557670761
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "asset": "Wheat",
       "symbol": "ZW=F",
       "convention": "USD futures price",
-      "open": 567.75,
-      "close": 572,
-      "move": 4.25,
-      "pctMove": 0.007485689123734041
+      "open": 566.5,
+      "close": 559.5,
+      "move": -7,
+      "pctMove": -0.012356575463371544
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "asset": "Soybeans",
       "symbol": "ZS=F",
       "convention": "USD futures price",
       "open": 1270,
-      "close": 1277.25,
-      "move": 7.25,
-      "pctMove": 0.005708661417322736
+      "close": 1265.5,
+      "move": -4.5,
+      "pctMove": -0.0035433070866142113
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "asset": "Coffee",
       "symbol": "KC=F",
       "convention": "USD futures price",
-      "open": 275.79998779296875,
-      "close": 278.75,
-      "move": 2.95001220703125,
-      "pctMove": 0.010696201369108538
+      "open": 279.54998779296875,
+      "close": 279.54998779296875,
+      "move": 0,
+      "pctMove": 0
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "asset": "Cocoa",
       "symbol": "CC=F",
       "convention": "USD futures price",
-      "open": 5349,
-      "close": 5349,
+      "open": 5147,
+      "close": 5147,
       "move": 0,
       "pctMove": 0
     }
@@ -247,6 +247,30 @@
   ],
   "news": [
     {
+      "source": "Reuters",
+      "title": "BoE to hold rates at 4.00% on December 17, says narrow majority of economists: Reuters poll",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQREd4SGhUZXEzaWRiLU1ZX0lpRUx1NGF1aUlDVGU1YkhjMDdtVE1WUjluMEFCWmdtaDg5ckFCWHFGMmVlRmVoakJIZ2NCVW1XTGZTeE9rNEVQamJDR1FHaHM2SHl6Qkx0dXJHSldUVGdHeFhRMHRZTC1yUlR5aDVSa3ZsaGV6cktLeXFhNnF4bW9JNENsUkZyR3Zpa3ZPcS1maGJOMF8zMA?oc=5",
+      "publishedAt": "2026-12-10T14:48:51.000Z"
+    },
+    {
+      "source": "Reuters",
+      "title": "Major central banks keep hiking rates, but next year could see some cuts",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQdUxGVkFCeGtnZVI2cWY1a1ZMbjgxYUZFVUI5Und3Vy1iWEZxQmRDWFVhaFpZS1BTVUtRSWxFa01RRklaQnhjY1o3UXg5cFVacnhVM1lwVGp1ekk3UE1HY2w0ZkR2RGxvVTFGWVZ2VEltM2VHMjRpb2dKdXdGcExQZkhIcEVGdTN0eGhyY3JsNjNKYVE?oc=5",
+      "publishedAt": "2026-12-10T14:23:20.000Z"
+    },
+    {
+      "source": "Reuters",
+      "title": "ECB to hike rates on December 17 and again next quarter, economists say",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQlV0NUZzbWpZZFhVWlRmTkZ1Y3VQYnV6SVJjb2ZrV042d3MzRHhWYTh2TEQwYlJmVTdtTmVfeXFPZGNtT1VkeUhDdGNGTVRQOTNleElGNE5zNmdGY0U5RVRxN0V4RndJT0JyMmZhY1hmV1dpcmd5NXlpdEQ2N0JuU3ZnMXFBa0dRZGhPSnRHaUpkeENWQ1pvZ2Q5TDNhbFdtem91Wg?oc=5",
+      "publishedAt": "2026-12-09T14:48:27.000Z"
+    },
+    {
+      "source": "Reuters",
+      "title": "Australia's central bank keeps policy restrictive, markets eye earlier easing",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPMHEzcGQ5RG5QN1JVb1lwNEJOM055eXpFWVdfMDNvWGtFNC1IRTVId2xLalE5MFdDZDdCMW83Y25nV0JZdjQxRUlJRjhiT080RWc4REFtSG9JQzdyUkF1TW9keS0zbEdQdjJGZ0lwczR1c2JjU1FJMVExdmZMTzNzaEoxT1M0WmdfZy1pSldpQ0JTend5d0hoYzhUM2tud3FjSnVIWVJqaDVxRG1OZ2pfMEppY1U?oc=5",
+      "publishedAt": "2026-12-08T03:40:00.000Z"
+    },
+    {
       "source": "Trading Economics",
       "title": "Week Ahead - Dec 7th",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9EM2hWdXRvamJOUkZ3bWlkdTFiRnRqNTdmVmJwc1phOVNOU3QwTVFvOGxLVGk0UUh6VTFQaWtfNWZzX3BoZUlabGZkSG5HNThTWmZIQ3dKdWkycVZfTEFkdGEyMEZSa1k?oc=5",
@@ -254,15 +278,15 @@
     },
     {
       "source": "Trading Economics",
-      "title": "Gold - Price - Chart - Historical Data - News",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8zaXhtRjI0WEVuUnlqWldiaC1WNzh1YjJON19MenRXeElLaGtxTS1BRU9FS2wzNkQ4dDVhaE9PT1hBTXZGZ01lOGUyZGMxT0g5LWZXQU5R?oc=5",
-      "publishedAt": "2017-05-26T23:25:15.000Z"
+      "title": "UK Natural Gas - Price - Chart - Historical Data - News",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1odGd2VEJOZ1RGYWxreWdaZjZBQWMwMDhXdnNBa015Y0ZNQ04za2pCdkcxcEhsQXFLSFozSkppY003YlQyS0c5X0JMYW9mWW9MWnBmMUNzR3pfNEkxNlpfd0JQUQ?oc=5",
+      "publishedAt": "2021-10-06T19:27:05.000Z"
     },
     {
       "source": "Trading Economics",
-      "title": "United States Fed Funds Interest Rate",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9ENUxkSnhFeDJoZ2pyeDZnU21lamFlZ2VTMnJ6aHk3MGdXRS1GQWR4NjFYZS1zRHlSVWZ5SUgyS3NHWUQ4TndjV0gzY20zamRVbWpiYVotWmVlbWd1UmhDOUZFcHVwV2s?oc=5",
-      "publishedAt": "2017-05-26T13:53:06.000Z"
+      "title": "Copper - Price - Chart - Historical Data - News",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBIWV9VTlF3TENBTzBNOEJpTWJwdklxWFJPNExxNHJ2VVl0ZlBsamhabnRXTUNFcllpdGFZemdRTndRUTVwdFEzZ2NkUURFNkwyZXZfampxcWI?oc=5",
+      "publishedAt": "2017-05-26T14:04:27.000Z"
     },
     {
       "source": "Trading Economics",
