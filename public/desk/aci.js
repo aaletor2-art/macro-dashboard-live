@@ -89,17 +89,27 @@ export function startLab(attach) {
     mode.value = ['spot',track.selectedIndex===2 ? 'forward':'spot','repo','swap',track.selectedIndex===2 ? 'forward':'spot'][topic.selectedIndex];
     worksheet();
   }
+  const tape = [];
+  let count = 0;
+  function timePart(value) { return value ? value.split('T').pop().replace(/Z$/,'') : 'unavailable'; }
   function updateQuote(q, status) {
     latest = q;
     $('quote').textContent = q ? q.bid.toFixed(5)+' bid / '+q.ask.toFixed(5)+' offer' : status;
-    $('clock').textContent = q ? q.source+' · '+q.pair+' · received '+utc(q.checked) : 'Venue-specific spot FX';
+    if (!q || q.type === 'snapshot') { tape.length = 0; count = 0; }
+    if (q?.source === 'Streaming') {
+      count++;
+      tape.unshift([timePart(q.venueTime), timePart(q.checked), q.bid.toFixed(5), q.ask.toFixed(5)].join('   '));
+      if (tape.length > 8) tape.pop();
+    }
+    $('ticks').textContent = tape.length ? 'Venue UTC       Received UTC    Bid       Offer\n'+tape.join('\n') : 'Waiting for the venue stream…';
+    $('clock').textContent = q ? q.source+' · '+q.pair+' · received '+timePart(q.checked)+' UTC'+(count ? ' · '+count+' messages' : '') : 'Venue-specific spot FX';
     $('use').disabled = !q || !fields.spot;
   }
   $('use').onclick = () => {
     if (!latest || latest.pair !== pair.value || !fields.spot) return;
     const side = fields.side?.value;
     fields.spot.value = side ? (side === 'Buy' ? latest.ask : latest.bid) : ((latest.bid+latest.ask)/2).toFixed(6);
-    captured = 'Kraken '+latest.pair+' · bid '+latest.bid+' / offer '+latest.ask+' · '+latest.source+' · received '+utc(latest.checked);
+    captured = 'Kraken '+latest.pair+' · bid '+latest.bid+' / offer '+latest.ask+' · '+latest.source+' · received '+latest.checked+(latest.venueTime ? ' · venue '+latest.venueTime : '');
     $('origin').textContent = captured; clearResult();
   };
   $('calculate').onclick = () => {
@@ -121,6 +131,12 @@ export function startLab(attach) {
   track.onchange = topic.onchange = lesson;
   mode.onchange = worksheet; pair.onchange = worksheet;
   lesson(); startSpot(pair,updateQuote);
+  const chartMarket = document.getElementById('plan-asset');
+  startSpot(chartMarket,(q,status)=>{
+    document.getElementById('chart-live-quote').textContent = q
+      ? 'Current Kraken '+q.pair+' · '+q.bid.toFixed(5)+' bid / '+q.ask.toFixed(5)+' offer · '+q.source+' · '+timePart(q.checked)+' UTC'
+      : status;
+  },()=>({'GBPUSD=X':'GBP/USD','EURUSD=X':'EUR/USD'}[chartMarket.value]));
   async function refreshFixing() {
     try {
       const response = await fetch('/api/plan-feed?view=sofr',{signal:AbortSignal.timeout(13000)});

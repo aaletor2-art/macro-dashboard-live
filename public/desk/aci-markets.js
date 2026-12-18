@@ -1,5 +1,5 @@
 // Each quote is identified by venue, currency pair, transport and receipt time.
-export function startSpot(pairControl, render) {
+export function startSpot(pairControl, render, resolvePair = () => pairControl.value) {
   let socket, retryTimer, snapshotTimer, deadline, active = 0, retry = 2000;
   const enabled = () => !document.hidden && navigator.onLine;
   function stop() {
@@ -11,7 +11,8 @@ export function startSpot(pairControl, render) {
   }
   function connect() {
     stop();
-    const generation = active, pair = pairControl.value;
+    const generation = active, pair = resolvePair();
+    if (!pair) { render(null, 'Indicative completed candles · streaming quotes available here for EUR/USD and GBP/USD.'); return; }
     render(null, enabled() ? 'Connecting to Kraken…' : 'Stream paused');
     if (!enabled()) return;
     let streamReady = false;
@@ -20,7 +21,7 @@ export function startSpot(pairControl, render) {
         const res = await fetch('/api/plan-feed?view=spot&pair=' + encodeURIComponent(pair), {cache:'no-store', signal:AbortSignal.timeout(10000)});
         if (!res.ok) throw Error();
         const data = await res.json();
-        if (active === generation && !streamReady && data.pair === pair) render({...data, source:'Polled snapshot'}, '');
+        if (active === generation && !streamReady && data.pair === pair) render({...data, source:'Polled snapshot (15-second refresh)'}, '');
       } catch {
         if (active === generation && !streamReady) render(null, 'Quote unavailable · retrying');
       }
@@ -40,10 +41,13 @@ export function startSpot(pairControl, render) {
         let msg;
         try { msg = JSON.parse(event.data); } catch { return; }
         if (msg.success === false) { conn.close(); return; }
-        const q = msg.data?.[0];
-        if (msg.channel !== 'ticker' || q?.symbol !== pair || !(q.bid > 0 && Number.isFinite(q.ask) && q.ask >= q.bid)) return;
-        streamReady = true; retry = 2000; clearTimeout(snapshotTimer);
-        render({pair,bid:q.bid,ask:q.ask,checked:new Date().toISOString(),source:'Streaming'}, '');
+        if (msg.channel !== 'ticker' || !Array.isArray(msg.data)) return;
+        const received = new Date().toISOString();
+        for (const q of msg.data) {
+          if (q.symbol !== pair || !(Number.isFinite(q.bid) && q.bid > 0 && Number.isFinite(q.ask) && q.ask >= q.bid)) continue;
+          streamReady = true; retry = 2000; clearTimeout(snapshotTimer);
+          render({pair,bid:q.bid,ask:q.ask,checked:received,venueTime:q.timestamp || '',type:msg.type,source:'Streaming'}, '');
+        }
       };
       conn.onclose = () => {
         if (active !== generation) return;

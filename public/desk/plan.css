@@ -8,3 +8,5 @@
 #aci-lab .desk-facts button{justify-self:start}
 #aci-result:not(:empty){border-left:3px solid #297355;padding:.65rem .85rem;background:#f1f7f3}
 @media(max-width:600px){#aci-lab .trade-form-grid{display:grid;grid-template-columns:minmax(0,1fr)}#aci-lab select{display:block;width:100%}#aci-lab .desk-line label{display:block;width:100%}#aci-lab .desk-facts{grid-template-columns:minmax(0,1fr)}}
+
+#aci-ticks{overflow-x:auto;font:0.83rem ui-monospace,monospace;line-height:1.65} #chart-live-quote,#aci-quote{font-variant-numeric:tabular-nums}
