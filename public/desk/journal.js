@@ -25,14 +25,24 @@ export function startJournal(){
   function preview(stage){const box=$('trade-preview-'+stage);box.replaceChildren();if(images[stage]){const im=new Image();im.src=images[stage];im.alt=stage+' chart';box.append(im);}else box.textContent='Add image';}
   for(const stage of stages){
     const input=$('trade-image-'+stage);
-    input.onchange=async()=>{const file=input.files[0];if(!file)return;
+    const zone=input.closest('label');
+    zone.tabIndex=0;
+    async function addImage(file){
+      if(!file || pending.has(stage) || saving)return;
       pending.add(stage);input.disabled=true;
       try{if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>16e6)throw Error('Choose a JPEG, PNG or WebP under 16 MB.');
         const img=await createImageBitmap(file);const ratio=Math.min(1,1800/Math.max(img.width,img.height));
         const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(img.width*ratio));cv.height=Math.max(1,Math.round(img.height*ratio));const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height);img.close();
         images[stage]=cv.toDataURL('image/jpeg',.86);dirty=true;preview(stage);
       }catch(e){status(e.message);}finally{pending.delete(stage);input.disabled=false;}
-    };
+    }
+    input.onchange=()=>addImage(input.files[0]);
+    zone.addEventListener('dragover',e=>e.preventDefault());
+    zone.addEventListener('drop',e=>{e.preventDefault();addImage(e.dataTransfer.files[0]);});
+    zone.addEventListener('paste',e=>{
+      const image=[...e.clipboardData.items].find(item=>item.kind==='file' && item.type.startsWith('image/'));
+      if(image){e.preventDefault();addImage(image.getAsFile());}
+    });
   }
   function snapshot(){
     if(pending.size)throw Error('A chart is still being prepared.');
@@ -53,7 +63,7 @@ export function startJournal(){
     const tbody=$('ticket-list');tbody.replaceChildren();
     for(const t of trades){const tr=tbody.insertRow();for(const v of [t.at.replace('T',' '),t.asset,t.side,t.status,t.pnl===null?'—':t.pnl.toFixed(2)])tr.insertCell().textContent=v;
       const b=document.createElement('button');b.textContent='Open ticket';tr.insertCell().append(b);b.onclick=()=>{if(pending.size||saving||(dirty&&!confirm('Discard unsaved ticket edits?')))return;
-        id=t.id;version=t.version;images={...t.images};fields.forEach(el=>el.value=t.values[el.id]??'');stages.forEach(s=>{$('trade-image-'+s).value='';preview(s);});evidence.forEach((el,i)=>el.value=t.checks?.[i]||'Unassessed');assess();dirty=false;status('Saved ticket · '+id);$('trade-sheet-builder').scrollIntoView();};}
+        id=t.id;version=t.version;images={...t.images};fields.forEach(el=>el.value=t.values[el.id]??'');stages.forEach(s=>{$('trade-image-'+s).value='';preview(s);});evidence.forEach((el,i)=>el.value=t.checks?.[i]||'Unassessed');assess();dirty=false;status('Saved ticket · '+id);location.hash='trade-sheet-builder';};}
     if(!trades.length)tbody.insertRow().insertCell().textContent='No trades logged yet.';
   }
   $('save-ticket').onclick=async()=>{if(saving)return;saving=true;try{const t=snapshot(),conn=await db;

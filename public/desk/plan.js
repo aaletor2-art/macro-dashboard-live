@@ -17,6 +17,30 @@ function mechanism(story){return themes.find(([re])=>re.test(story.title+' '+sto
 function start(){
   if(!/^\/trading-plan\/?$/.test(location.pathname)||$('chart-study').dataset.started)return;
   $('chart-study').dataset.started='yes';
+  const workspace = document.querySelector('.desk-workspace');
+  const panels = [...workspace.querySelector('.tool-panes').children];
+  const links = [...document.querySelectorAll('.workspace-nav a')];
+  const showView = () => {
+    const selected = panels.find(panel => '#'+panel.id === location.hash) || $('chart-study');
+    panels.forEach(panel => { panel.hidden = panel !== selected; });
+    links.forEach(link => {
+      if (link.hash === '#'+selected.id) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    });
+    window.dispatchEvent(new Event('resize'));
+  };
+  showView();
+  window.addEventListener('hashchange',showView);
+  document.querySelectorAll('.tool-panes details').forEach(detail =>
+    detail.addEventListener('toggle',()=>{ if(detail.open) window.dispatchEvent(new Event('resize')); })
+  );
+  const meta = document.querySelector('header .meta');
+  if (meta) {
+    const menu = document.createElement('details');
+    menu.className = 'desk-data-menu';
+    const title = element('summary','Data sources');
+    meta.replaceWith(menu); menu.append(title,meta);
+  }
   let mark=()=>{};
   const append=(id,text)=>{const box=$(id);box.value+=(box.value?'\n\n':'')+text;box.dispatchEvent(new Event('input',{bubbles:true}));mark();$('ticket-status').textContent='Evidence attached. Save the ticket to retain it.';};
   startCharts((asset,note)=>{if($('ticket-symbol').value && $('ticket-symbol').value!==asset&&!confirm('Attach '+asset+' analysis to this ticket for '+$('ticket-symbol').value+'?'))return;append('trade-technical',asset+'\n'+note);});
