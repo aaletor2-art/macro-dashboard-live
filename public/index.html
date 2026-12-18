@@ -606,6 +606,11 @@
         <p id="aci-task"></p><nav class="desk-tabs" aria-label="Study evidence"><a id="aci-evidence" href="#chart-study">View market evidence</a><a id="aci-source" target="_blank" rel="noopener">Read the official syllabus ↗</a></nav>
         <div class="desk-facts"><article><label>Kraken spot FX <select id="aci-pair"><option>EUR/USD</option><option>GBP/USD</option><option>EUR/GBP</option></select></label><b id="aci-quote">Connecting…</b><small id="aci-clock"></small><button id="aci-use" disabled>Capture quote for exercise</button></article>
         <article><small>USD overnight funding</small><b id="aci-sofr">Checking publication…</b><small id="aci-fixing"></small><a href="https://www.newyorkfed.org/markets/reference-rates/sofr" target="_blank" rel="noopener">New York Fed · daily SOFR ↗</a></article></div>
+        <details id="aci-issuer-panel"><summary>Issuer funding from SEC filings</summary>
+        <label>US issuer <select id="aci-issuer"><option value="AAPL">Apple</option><option value="MSFT">Microsoft</option><option value="NVDA">NVIDIA</option></select></label>
+        <p id="aci-debt" role="status">Open to load the latest reported noncurrent long-term debt.</p><a id="aci-filing" target="_blank" rel="noopener">Open SEC filing ↗</a>
+        <button id="aci-debt-attach" disabled>Attach funding evidence to ticket</button>
+        <p>Read the debt note for currency, fixed or floating coupons and maturities. Which obligation would a rate rise affect first?</p></details>
         <details open><summary>Cash-flow worksheet</summary>
         <label>Exercise <select id="aci-mode"><option value="forward">Theoretical FX forward</option><option value="spot">Spot settlement</option><option value="repo">Repo repurchase cash</option><option value="swap">Swap coupon settlement</option></select></label>
         <div class="trade-form-grid" id="aci-inputs"></div><p id="aci-origin"></p><button id="aci-calculate">Calculate cash flows</button><p id="aci-result" role="status"></p></details>

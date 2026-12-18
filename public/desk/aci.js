@@ -130,6 +130,28 @@ export function startLab(attach) {
       $('fixing').textContent = 'Effective '+data.effective+' · publication checked '+utc(data.checked);
     } catch { $('sofr').textContent='Fixing unavailable'; $('fixing').textContent='See the official publication.'; }
   }
+  let issuerRevision = 0, debtEvidence = '';
+  async function fetchIssuer() {
+    const revision = ++issuerRevision;
+    const ticker = $('issuer').value;
+    debtEvidence = ''; $('debt-attach').disabled = true; $('filing').hidden = true;
+    $('debt').textContent = 'Checking SEC EDGAR…';
+    try {
+      const response = await fetch('/api/plan-feed?view=issuer&ticker='+encodeURIComponent(ticker),{signal:AbortSignal.timeout(14000)});
+      if (!response.ok) throw Error();
+      const data = await response.json();
+      if (revision !== issuerRevision) return;
+      const amount = new Intl.NumberFormat('en-GB',{style:'currency',currency:'USD',currencyDisplay:'code',maximumFractionDigits:0}).format(data.amount);
+      const line = data.issuer+' · noncurrent long-term debt '+amount+' at '+data.period+' · '+data.form+' filed '+data.filed;
+      $('debt').textContent = line; $('filing').href = data.filing; $('filing').hidden = false;
+      debtEvidence = line+' · SEC EDGAR · '+data.filing; $('debt-attach').disabled=false;
+    } catch { if (revision === issuerRevision) $('debt').textContent='The filing figure is currently unavailable.'; }
+  }
+  $('issuer-panel').ontoggle = () => { if ($('issuer-panel').open) fetchIssuer(); };
+  $('issuer').onchange = fetchIssuer;
+  $('debt-attach').onclick = () => {
+    if (debtEvidence) { attach(debtEvidence); $('status').textContent='Funding evidence attached. Save the trade ticket to keep it.'; }
+  };
   refreshFixing(); setInterval(()=>{if(!document.hidden) refreshFixing();}, 1800000);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/plan-worker.js',{scope:'/trading-plan'}).catch(()=>{});
 }

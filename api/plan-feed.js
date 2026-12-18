@@ -38,6 +38,25 @@ async function stories([publisher,url]){
 export default async function handler(req,res){
   res.setHeader("Cache-Control","public,s-maxage=300,stale-while-revalidate=300");
   try{
+    if (req.query.view === "issuer") {
+      const ciks = new Map([["AAPL","0000320193"],["MSFT","0000789019"],["NVDA","0001045810"]]);
+      const ticker = String(req.query.ticker || "");
+      const cik = ciks.get(ticker);
+      if (!cik) return res.status(400).json({error:"Choose a supported issuer."});
+      res.setHeader("Cache-Control","public,s-maxage=14400,stale-while-revalidate=3600");
+      const url = "https://data.sec.gov/api/xbrl/companyconcept/CIK"+cik+"/us-gaap/LongTermDebtNoncurrent.json";
+      const response = await fetch(url,{headers:{"User-Agent":"Macro Desk research dashboard (https://macro-dashboard-live.vercel.app)","Accept":"application/json"},signal:AbortSignal.timeout(9000)});
+      if (!response.ok) throw Error();
+      const concept = await response.json();
+      const periods = (concept.units?.USD || []).filter(x =>
+        ["10-Q","10-K","10-Q/A","10-K/A"].includes(x.form) && x.end && x.filed && Number.isFinite(x.val) && /^\d{10}-\d{2}-\d{6}$/.test(x.accn)
+      );
+      periods.sort((a,b)=>b.end.localeCompare(a.end) || b.filed.localeCompare(a.filed));
+      const fact = periods[0];
+      if (!fact) throw Error();
+      const filing = "https://www.sec.gov/Archives/edgar/data/"+Number(cik)+"/"+fact.accn.replaceAll("-","")+"/"+fact.accn+"-index.htm";
+      return res.json({ticker, issuer:concept.entityName, amount:fact.val, currency:"USD", period:fact.end, filed:fact.filed, form:fact.form, filing});
+    }
     if (req.query.view === "sofr") {
       const data = await (await read("https://markets.newyorkfed.org/api/rates/secured/sofr/last/1.json")).json();
       const fixing = data.refRates?.[0] ?? data.referenceRates?.[0];

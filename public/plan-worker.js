@@ -1,5 +1,5 @@
 // Only the trading-plan interface is available offline. Request market data from its source.
-const version = 'trading-plan-shell-v1';
+const version = 'trading-plan-shell-v2';
 const shell = [
   '/trading-plan', '/desk/plan.css', '/desk/plan.js', '/desk/journal.js', '/desk/exports.js',
   '/desk/charts.js','/desk/math.js','/desk/aci.js','/desk/aci-markets.js','/desk/aci-math.js',
