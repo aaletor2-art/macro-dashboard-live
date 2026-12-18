@@ -1,3 +1,4 @@
+import {startLab} from './aci.js';
 import {startJournal} from './journal.js';
 import {startCharts} from './charts.js';
 const $=id=>document.getElementById(id);
@@ -20,6 +21,7 @@ function start(){
   const append=(id,text)=>{const box=$(id);box.value+=(box.value?'\n\n':'')+text;box.dispatchEvent(new Event('input',{bubbles:true}));mark();$('ticket-status').textContent='Evidence attached. Save the ticket to retain it.';};
   startCharts((asset,note)=>{if($('ticket-symbol').value && $('ticket-symbol').value!==asset&&!confirm('Attach '+asset+' analysis to this ticket for '+$('ticket-symbol').value+'?'))return;append('trade-technical',asset+'\n'+note);});
   mark=startJournal();
+  startLab(text=>append('trade-macro-logic',text));
   const sel=$('plan-country');['United Kingdom','United States','Euro Area','Japan','China','Australia','Canada','India','Brazil','Nigeria','South Africa'].forEach(n=>sel.add(new Option(n,n)));
   let revision=0,newsRevision=0;
   async function fundamentals(){

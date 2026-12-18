@@ -38,6 +38,23 @@ async function stories([publisher,url]){
 export default async function handler(req,res){
   res.setHeader("Cache-Control","public,s-maxage=300,stale-while-revalidate=300");
   try{
+    if (req.query.view === "sofr") {
+      const data = await (await read("https://markets.newyorkfed.org/api/rates/secured/sofr/last/1.json")).json();
+      const fixing = data.refRates?.[0] ?? data.referenceRates?.[0];
+      if (fixing?.type !== "SOFR" || !Number.isFinite(fixing.percentRate) || !/^\d{4}-\d{2}-\d{2}$/.test(fixing.effectiveDate)) throw Error();
+      return res.json({rate: fixing.percentRate, effective: fixing.effectiveDate, checked: stamp()});
+    }
+    if (req.query.view === "spot") {
+      res.setHeader("Cache-Control", "no-store");
+      const pair = String(req.query.pair || "");
+      if (!["EUR/USD", "GBP/USD", "EUR/GBP"].includes(pair)) return res.status(400).json({error: "Unsupported currency pair."});
+      const url = "https://api.kraken.com/0/public/Depth?count=1&pair=" + pair.replace("/", "");
+      const data = await (await read(url)).json();
+      const book = Object.values(data.result || {})[0];
+      const bid = Number(book?.bids?.[0]?.[0]), ask = Number(book?.asks?.[0]?.[0]);
+      if (!(bid > 0 && ask >= bid && Number.isFinite(ask))) throw Error();
+      return res.json({pair, bid, ask, checked: stamp()});
+    }
     if(req.query.view==="news"){
       const result=await Promise.allSettled(feeds.map(stories));
       const items=result.flatMap(x=>x.status==="fulfilled"?x.value:[]).sort((a,b)=>b.date.localeCompare(a.date));
