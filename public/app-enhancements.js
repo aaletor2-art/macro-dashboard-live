@@ -510,9 +510,13 @@
       if(euroResponse.ok){const euro=await euroResponse.json();euro.rows.forEach(item=>{const row=markets.find(market=>market.market===item.market);if(row&&Number.isFinite(item.inflation)){row.inflation=item.inflation;row.inflationSource="Eurostat HICP";row.inflationPeriod=item.period;row.temp=item.inflation>=5?"Hot":item.inflation>=2.5?"Warm":item.inflation<1?"Cool":"Neutral";row.pressure=Math.round(Math.max(25,Math.min(90,42+item.inflation*5)));}});}
     } catch {}
     renderCountryGrid();
-    renderMarkets(); renderNews(); renderLandingNews(); renderFullCalendar(); renderCompanies(); renderTradingPlan(); renderOverview(); route();
+    window.refreshTerminalTape?.(); renderMarkets(); renderNews(); renderLandingNews(); renderFullCalendar(); renderCompanies(); renderTradingPlan(); renderOverview(); route();
   }
 
+  window.startTerminalSearch?.(() => ({
+    countries:countryCodes, companies:companyUniverse, indicators:Object.keys(indicatorGuides),
+    markets:live.markets?.length ? live.markets : hosted.assets
+  }));
   renderCountryGrid();
   document.querySelectorAll(".company-filter").forEach(button => button.addEventListener("click", () => {
     companySector = button.dataset.sector;

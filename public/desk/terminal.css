@@ -1,0 +1,75 @@
+@media screen {
+body.terminal-ui {
+  --bg:#0a0e12;--panel:#131b22;--ink:#e2e9ed;--muted:#a7b4be;--line:#2b3943;--navy:#e2e9ed;--green:#61d9ac;
+  --amber:#ffbf64;--cyan:#81c8ea;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  background:var(--bg)!important;color:var(--ink)!important;color-scheme:dark;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+}
+.terminal-ui>header{position:relative!important;z-index:20;background:#10171d!important;color:var(--ink);padding:0 20px!important;border:0;border-top:3px solid #e5a441;box-shadow:none!important}
+.terminal-ui header .topbar{max-width:none!important;display:grid!important;grid-template-columns:max-content minmax(180px,600px) max-content;justify-content:space-between;align-items:center;gap:22px;min-height:54px!important;margin:0}
+.terminal-ui header .brand-line h1{font:650 16px/1 system-ui!important;letter-spacing:-.04em;color:#f0f2f2!important}
+.terminal-ui header .brand-mark{width:24px!important;height:24px!important;border-radius:2px!important;background:#ffbf64!important;color:#14191b!important;font:800 17px/1 var(--mono)!important;box-shadow:none}
+.terminal-ui .subtitle,.terminal-ui .page-hero .eyebrow,.terminal-ui .page-hero.compact p{display:none}
+.terminal-ui .site-nav{max-width:none!important;margin:0!important;display:flex;gap:18px!important;background:none!important;border:0;padding:0;overflow:auto}
+.terminal-ui .site-nav a{background:transparent!important;color:#aebbc7!important;border-radius:0!important;border:0!important;border-bottom:2px solid transparent!important;font:600 12px/1.2 system-ui!important;padding:9px 0!important;white-space:nowrap}
+.terminal-ui .site-nav a.active,.terminal-ui .site-nav a:hover{color:var(--amber)!important;border-bottom-color:var(--amber)!important}
+.command-search{position:relative;min-width:0;width:100%}
+.command-search input{width:100%;box-sizing:border-box;background:#090e13;border:1px solid #42515d;border-radius:3px;color:#fff;padding:8px 55px 8px 12px;font:13px var(--mono)}
+.command-search input:focus{outline:1px solid var(--amber)}
+.command-search kbd{position:absolute;right:10px;top:7px;background:#202a33;padding:1px 5px;border:1px solid #42515d;border-radius:3px;color:#c4d0da;pointer-events:none}
+#command-results{position:absolute;top:calc(100% + 3px);width:100%;max-height:52vh;overflow:auto;background:#16212a;border:1px solid #50606e;box-shadow:0 10px 35px #0009;z-index:50}
+#command-results a,#command-results>span{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:8px 12px;color:#ecf0f2;border-bottom:1px solid #2a3945;text-decoration:none}
+#command-results a:is(:hover,[aria-selected=true]){background:#30404c;color:var(--amber)}
+#command-results small{color:#a8bbc7;font:11px var(--mono);text-align:right}
+.terminal-ui .desk-data-menu{color:#bac6d0}
+.terminal-ui .desk-data-menu .meta{background:#14202b!important;color:#c1ced7!important;border-color:#465461!important;z-index:21}
+.terminal-ui .desk-data-menu .meta a{color:var(--cyan)}
+#terminal-tape{display:flex;overflow:auto;background:#11181e;border-block:1px solid var(--line);scrollbar-width:thin}
+#terminal-tape:empty{display:none}
+#terminal-tape a{display:flex;align-items:baseline;gap:8px;white-space:nowrap;flex:1 0 auto;padding:7px 14px;border-right:1px solid var(--line);color:#dfe8ed;text-decoration:none;font:12px var(--mono)}
+#terminal-tape small{color:#9eafba}#terminal-tape .positive{color:#67dbad}#terminal-tape .negative{color:#ff848c}
+.terminal-ui>main{max-width:1800px!important;margin:auto;padding:14px 20px 32px!important}
+.terminal-ui main .page.active :is(div,section,article,aside,header,nav,details,button,a,th,td,span,label,select,input,textarea){background-image:none!important;box-shadow:none!important;border-color:var(--line)!important}
+.terminal-ui main .page.active :is(div,section,article,aside,header,nav,details,th,td,span,label){background-color:transparent!important;color:inherit;border-radius:2px!important}
+.terminal-ui main .page.active :is(h1,h2,h3,h4,strong,b){color:#e3eaf0!important}
+.terminal-ui main .page.active :is(p,small,label,em){color:#a9b9c5!important}
+.terminal-ui main .page.active a{color:var(--cyan)!important;background-color:transparent!important}
+.terminal-ui main .page.active :is(button,select,input:not([type=range]),textarea){background:#17222c!important;color:#e0e8ed!important;border:1px solid #384752!important;border-radius:3px!important;font-size:13px}
+.terminal-ui main .page.active button:hover{background:#283947!important}
+.terminal-ui main .page.active :is(.panel,.plan-card,.trade-sheet-builder,.insight-card,.company-profile-head,.peer-chart-card,.country-card,.market-card,.company-card,.news-card,.calendar-wire,.calendar-panel,.market-monitor,.metric-guide,.comparison-mount){background:#121a21!important;border:1px solid var(--line)!important;padding:12px;border-radius:2px!important}
+.terminal-ui main .page.active .page-hero{background:none!important;padding:4px 0 12px!important;border:0!important;border-bottom:1px solid var(--line)!important;margin:0 0 10px!important;min-height:0}
+.terminal-ui main .page.active :is(.page-hero h2,.workspace-heading h2){font:630 clamp(20px,2vw,27px)/1.14 system-ui!important;letter-spacing:-.045em}
+.terminal-ui main .page.active .calendar-clock{padding:0 0 0 12px!important;text-align:right;min-width:0}
+.terminal-ui main .page.active :is(.calendar-clock span,.source-chip,.eyebrow,.company-result-count,.mini-kicker,.market-card small,.desk-range,.desk-scroll th,.panel-head span,.calendar-wire .eyebrow){font:11px/1.4 var(--mono)!important;color:#9caeba!important}
+.terminal-ui main .page.active .calendar-clock small,.terminal-ui .calendar-story>section,.terminal-ui .calendar-news>div p,.terminal-ui .calendar-news a small,.terminal-ui .calendar-panel td:nth-child(3) small,.terminal-ui .calendar-panel .mini-kicker{display:none}
+.calendar-workspace{display:grid;grid-template-columns:minmax(0,2.8fr) minmax(235px,1fr);gap:12px;align-items:start}.release-column,.calendar-wire{min-width:0}
+.terminal-ui main .page.active .calendar-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:8px 0 12px;padding:0;border:0}
+.terminal-ui .calendar-toolbar label{display:grid;gap:3px}.terminal-ui .calendar-toolbar input,.terminal-ui .calendar-toolbar select{padding:6px 9px}
+.terminal-ui .calendar-wire .calendar-story,.terminal-ui .calendar-wire .calendar-news{display:block;margin:0;padding:0;border:0}
+.terminal-ui .calendar-wire .story-impact{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.terminal-ui .calendar-wire .story-impact>div{padding:6px}.terminal-ui .calendar-wire .story-impact small{display:none}
+.terminal-ui .calendar-wire .calendar-news a{display:block;padding:9px 0;border:0;border-top:1px solid var(--line);border-radius:0}
+.terminal-ui .calendar-wire .calendar-news a span{display:block;font:10px var(--mono);color:var(--amber)!important}
+.terminal-ui .calendar-wire .calendar-news a strong{display:block;font:550 13px/1.4 system-ui}
+.terminal-ui .page.active table{background:#10171d!important;width:100%;font:12px/1.4 var(--mono);font-variant-numeric:tabular-nums;border-collapse:collapse}
+.terminal-ui .page.active table th{color:#aebbc6!important;background:#1d2932!important;text-transform:uppercase;font-size:10px;letter-spacing:.04em}
+.terminal-ui .page.active table :is(th,td){padding:7px 9px!important;border-bottom:1px solid var(--line);white-space:nowrap}
+.terminal-ui .page.active table tbody tr{background:transparent!important}.terminal-ui .page.active table tbody tr:hover{background:#1b2832!important}
+.terminal-ui .calendar-panel td small{display:inline;margin-left:6px;font-size:10px}.terminal-ui .calendar-panel button.metric-info{border:0!important;background:none!important;padding:0;color:var(--cyan)!important}
+.terminal-ui .calendar-panel .panel-head{padding:0 0 8px}
+.terminal-ui .calendar-secondary,.terminal-ui .metric-guide{margin:12px 0;padding:9px 12px;border:1px solid var(--line)}
+.terminal-ui .calendar-secondary summary{cursor:pointer;color:var(--cyan)}
+.terminal-ui .page.active .badge.up,.terminal-ui .page.active .badge.positive{color:#75dcaf!important}
+.terminal-ui .page.active .badge.down,.terminal-ui .page.active .impact-pill.high{color:#ffa0a4!important}
+.terminal-ui .page.active .impact-pill.medium,.terminal-ui .page.active .eyebrow,.terminal-ui .page.active .workspace-nav a[aria-current]{color:var(--amber)!important}
+.terminal-ui .page.active :is(.market-price,.company-quote strong,#aci-quote,#aci-sofr){font-family:var(--mono)!important;font-variant-numeric:tabular-nums;color:#8fe0cb!important}
+.terminal-ui .page.active .workspace-nav a[aria-current]{border-bottom-color:var(--amber)!important}
+.terminal-ui .page.active canvas{background:#e7eef2!important;border-radius:2px!important}
+.terminal-ui .page.active :is(.market-cards,.company-grid,.country-grid,.news-grid){gap:6px}
+.terminal-ui .page.active .market-cards{grid-template-columns:repeat(auto-fill,minmax(235px,1fr))}
+.terminal-ui .page.active .market-card header{position:static;padding:0;margin:0;border:0}
+.terminal-ui .page.active .market-card h3,.terminal-ui .page.active .company-card h3{font-size:15px}
+.terminal-ui .page.active .market-card .market-price{font-size:21px;margin:4px 0}
+.terminal-ui .page.active .calendar-toolbar input:focus,.terminal-ui :focus-visible{outline:2px solid #e7ad5a;outline-offset:2px}
+.terminal-ui [hidden]{display:none!important}
+@media(max-width:850px){.calendar-workspace{grid-template-columns:minmax(0,1fr)}.terminal-ui>header{padding:0 12px!important}.terminal-ui>main{padding:10px 10px 24px!important}.terminal-ui header .topbar{gap:10px;grid-template-columns:auto 1fr}.terminal-ui header .command-search{grid-column:1/-1;grid-row:2}.terminal-ui header .desk-data-menu{justify-self:end}.terminal-ui header .brand-line{padding-top:6px}.terminal-ui .site-nav{gap:14px!important}.terminal-ui .calendar-panel .table-wrap{max-width:100%;overflow:auto}.terminal-ui .calendar-toolbar label{min-width:0}.terminal-ui .calendar-toolbar label:last-child{flex:1 1 145px}}
+}

@@ -314,22 +314,23 @@
       input, select { width: 100%; }
     }
   </style>
-<link rel="manifest" href="/desk/app.webmanifest"><link rel="apple-touch-icon" href="/desk/icon-192.png"><meta name="theme-color" content="#154e3b"><link rel="stylesheet" href="/desk/plan.css"></head>
-<body>
+<link rel="manifest" href="/desk/app.webmanifest"><link rel="apple-touch-icon" href="/desk/icon-192.png"><meta name="theme-color" content="#154e3b"><link rel="stylesheet" href="/desk/plan.css"><link rel="stylesheet" href="/desk/terminal.css"></head>
+<body class="terminal-ui">
   <header>
     <div class="topbar">
       <div>
         <div class="brand-line"><span class="brand-mark">A</span><h1>ABMOTH Macro Intelligence</h1></div>
         <p class="subtitle">A live, practical view of inflation, policy, growth and market pressure across the UK, global markets and Africa.</p>
       </div>
-      <div class="meta">
+      <div class="command-search"><input id="command-query" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="command-results" aria-label="Search terminal" autocomplete="off" placeholder="Search ticker, country, release or tool"><kbd>⌘ K</kbd><div id="command-results" role="listbox" aria-label="Search results" hidden></div></div>
+      <details class="desk-data-menu"><summary>Data sources</summary>      <div class="meta">
         <span class="live-pill"><i></i> MARKET DATA</span><br>
         Refresh <strong id="refresh-number">—</strong> · <strong id="refresh-date">Loading…</strong><br>
         <span id="refresh-age">Checking freshness</span><br>
         <a id="excel-link" href="/daily_exports/macro_daily_export_2026-06-25.xlsx">Open latest Excel export</a><br>
         <a href="/data/latest-export.json">Audit the source snapshot</a>
         <div class="refresh-note" id="refresh-note">Hosted data refreshes automatically after the UK close.</div>
-      </div>
+      </div></details>
     </div>
     <nav class="site-nav" aria-label="Dashboard sections">
       <a href="/" data-route="countries">Countries</a>
@@ -339,7 +340,7 @@
       <a href="/trading-plan" data-route="trading-plan">Trading plan</a>
     </nav>
   </header>
-
+  <div id="terminal-tape" aria-label="Latest indicative market readings"></div>
   <main>
     <div id="overview-page" class="page active" data-page="overview">
     <section class="overview-hero">
@@ -536,7 +537,7 @@
       <div class="page-hero compact">
         <div>
           <span class="eyebrow">COUNTRY INTELLIGENCE</span>
-          <h2 id="countries-title">Compare a market, then open its full profile</h2>
+          <h2 id="countries-title">Country monitor</h2>
           <p>Every profile adds policy context, release signals, inequality data, market links and a plain-language interpretation.</p>
         </div>
         <label class="country-picker">Jump to a country<select id="country-select"><option value="">Choose country…</option></select></label>
@@ -561,7 +562,7 @@
 
     <section id="markets-page" class="page" data-page="markets">
       <div class="page-hero compact">
-        <div><span class="eyebrow">LIVE MARKET TAPE</span><h2>Current FX and commodity prices</h2><p>Latest available quote, daily move, quotation convention and timestamp. Prices are indicative and may be delayed.</p></div>
+        <div><span class="eyebrow">LIVE MARKET TAPE</span><h2>Market monitor</h2><p>Latest available quote, daily move, quotation convention and timestamp. Prices are indicative and may be delayed.</p></div>
         <span class="source-chip">Yahoo Finance · 5-minute cache</span>
       </div>
       <div id="market-cards" class="market-cards"></div>
@@ -569,21 +570,24 @@
 
     <section id="calendar-page" class="page" data-page="calendar">
       <div class="page-hero compact">
-        <div><span class="eyebrow">DAILY ECONOMIC CALENDAR</span><h2>Today’s releases, ranked by market impact</h2><p>See what matters first, what the result means and which markets may react. Then explore the full release library below.</p></div>
+        <div><span class="eyebrow">DAILY ECONOMIC CALENDAR</span><h2>Economic calendar</h2><p>See what matters first, what the result means and which markets may react. Then explore the full release library below.</p></div>
         <div class="calendar-clock"><span>CALENDAR REFRESH</span><strong id="calendar-refresh">Latest data</strong><small>Times and releases may change</small></div>
       </div>
-      <div id="calendar-story" class="calendar-story"></div>
       <div class="calendar-toolbar"><label>Currency<select id="calendar-filter"><option value="All">All currencies</option></select></label><label>Impact<select id="calendar-impact"><option>All impact</option><option>High</option><option>Medium</option><option>Low</option></select></label><label class="calendar-search">Find a metric<input id="calendar-search" type="search" placeholder="Inflation, GDP, PMI…"></label></div>
-      <div id="calendar-summary" class="calendar-summary"></div>
+      <div class="calendar-workspace"><div class="release-column">
+      <div class="panel calendar-panel"><div class="panel-head"><div><h2>Economic releases</h2><div class="mini-kicker">Ten rows at a time. Open a metric for its definition and the country for deeper history.</div></div><span id="calendar-result-count" class="source-chip"></span></div><div class="table-wrap"><table><thead><tr><th>Impact</th><th>Country</th><th>Indicator</th><th>Previous</th><th>Current</th><th>Forecast</th><th>Signal</th></tr></thead><tbody id="full-calendar-body"></tbody></table></div><div class="table-pager"><button id="calendar-prev">← Previous</button><span id="calendar-page-label">Page 1</span><button id="calendar-next">Next →</button></div></div>
+      </div><aside class="calendar-wire">
+      <div id="calendar-story" class="calendar-story"></div>
       <div id="calendar-news" class="calendar-news"></div>
-      <div class="panel calendar-panel"><div class="panel-head"><div><h2>Release library</h2><div class="mini-kicker">Ten rows at a time. Open a metric for its definition and the country for deeper history.</div></div><span id="calendar-result-count" class="source-chip"></span></div><div class="table-wrap"><table><thead><tr><th>Impact</th><th>Country</th><th>Indicator</th><th>Previous</th><th>Current</th><th>Forecast</th><th>Signal</th></tr></thead><tbody id="full-calendar-body"></tbody></table></div><div class="table-pager"><button id="calendar-prev">← Previous</button><span id="calendar-page-label">Page 1</span><button id="calendar-next">Next →</button></div></div>
+      </aside></div><details class="calendar-secondary"><summary>Indicator commentary</summary>      <div id="calendar-summary" class="calendar-summary"></div>
+</details>
       <section class="metric-guide"><div class="card-title-row"><div><span class="eyebrow">BEGINNER TOOLKIT</span><h3>What each economic metric tells you</h3></div></div><div id="metric-guide-grid" class="metric-guide-grid"></div></section>
       <div id="calendar-comparison" class="comparison-mount"></div>
     </section>
 
     <section id="companies-page" class="page" data-page="companies">
       <div class="page-hero compact">
-        <div><span class="eyebrow">MACRO-SENSITIVE COMPANIES</span><h2>Companies transmitting the macro signal</h2><p>Live or near-live quotes for major banks, energy, mining, technology and industrial bellwethers. Prices refresh from the live endpoint, with the latest hosted reading shown if an upstream feed is unavailable.</p></div>
+        <div><span class="eyebrow">MACRO-SENSITIVE COMPANIES</span><h2>Company monitor</h2><p>Live or near-live quotes for major banks, energy, mining, technology and industrial bellwethers. Prices refresh from the live endpoint, with the latest hosted reading shown if an upstream feed is unavailable.</p></div>
         <label class="country-picker">Country<select id="company-country-filter"><option>United Kingdom</option></select><small id="company-refresh">Connecting live feed…</small></label>
       </div>
       <div class="company-filter-row"><button class="company-filter active" data-sector="All">All</button><button class="company-filter" data-sector="Banks">Banks</button><button class="company-filter" data-sector="Energy">Energy</button><button class="company-filter" data-sector="Mining">Mining</button><button class="company-filter" data-sector="Technology">Technology</button><button class="company-filter" data-sector="Industrials">Industrials</button></div>
@@ -1101,6 +1105,7 @@
     render();
     loadHostedDailyData();
   </script>
+  <script src="/desk/terminal.js"></script>
   <script src="/app-enhancements.js?v=20260811-4"></script>
 <script type="module" src="/desk/plan.js"></script>
 </body>

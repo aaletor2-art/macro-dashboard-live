@@ -35,7 +35,7 @@ function start(){
     detail.addEventListener('toggle',()=>{ if(detail.open) window.dispatchEvent(new Event('resize')); })
   );
   const meta = document.querySelector('header .meta');
-  if (meta) {
+  if (meta && !meta.closest('details')) {
     const menu = document.createElement('details');
     menu.className = 'desk-data-menu';
     const title = element('summary','Data sources');
