@@ -1,198 +1,198 @@
 {
-  "date": "2026-12-18",
-  "filename": "macro_daily_export_2026-12-18.xlsx",
-  "href": "/daily_exports/macro_daily_export_2026-12-18.xlsx",
-  "generatedAt": "2026-12-18T20:27:49.463Z",
+  "date": "2026-12-21",
+  "filename": "macro_daily_export_2026-12-21.xlsx",
+  "href": "/daily_exports/macro_daily_export_2026-12-21.xlsx",
+  "generatedAt": "2026-12-21T22:57:48.575Z",
   "assets": [
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "Australian Dollar",
       "symbol": "AUDUSD=X",
       "convention": "USD per 1 AUD",
-      "open": 0.6447868943214417,
-      "close": 0.6473329663276672,
-      "move": 0.002546072006225586,
-      "pctMove": 0.003948703096555706
+      "open": 0.64939284324646,
+      "close": 0.64939284324646,
+      "move": 0,
+      "pctMove": 0
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "Canadian Dollar",
       "symbol": "CAD=X",
       "convention": "USD per 1 CAD",
-      "open": 0.692645485262162,
-      "close": 0.6935774734294664,
-      "move": 0.0009319881673044428,
-      "pctMove": 0.0013455486062277089
+      "open": 0.6961655246772294,
+      "close": 0.6961219077702004,
+      "move": -0.000043616907028920515,
+      "pctMove": -0.00006265306954000849
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "Swiss Franc",
       "symbol": "CHF=X",
       "convention": "USD per 1 CHF",
-      "open": 1.1539882067321554,
-      "close": 1.1518083336519982,
-      "move": -0.002179873080157213,
-      "pctMove": -0.0018889907777568382
+      "open": 1.1560292831256833,
+      "close": 1.1560693514160272,
+      "move": 0.00004006829034386428,
+      "pctMove": 0.0000346602728225065
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "Euro",
       "symbol": "EURUSD=X",
       "convention": "USD per 1 EUR",
-      "open": 1.0731916427612305,
-      "close": 1.0684902667999268,
-      "move": -0.004701375961303711,
-      "pctMove": -0.004380742240227886
+      "open": 1.070778489112854,
+      "close": 1.0706638097763062,
+      "move": -0.00011467933654785156,
+      "pctMove": -0.00010709902908379032
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "British Pound",
       "symbol": "GBPUSD=X",
       "convention": "USD per 1 GBP",
-      "open": 1.2790504693984985,
-      "close": 1.2784616947174072,
-      "move": -0.0005887746810913086,
-      "pctMove": -0.0004603216958031231
+      "open": 1.2773512601852417,
+      "close": 1.2775307893753052,
+      "move": 0.00017952919006347656,
+      "pctMove": 0.00014054801968677033
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "Japanese Yen",
       "symbol": "JPY=X",
       "convention": "USD per 1 JPY",
-      "open": 0.006192794186544695,
-      "close": 0.006184100607133815,
-      "move": -0.000008693579410880108,
-      "pctMove": -0.001403821788518167
+      "open": 0.006186089962791522,
+      "close": 0.006184292015293516,
+      "move": -0.0000017979474980066995,
+      "pctMove": -0.00029064360667585554
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "New Zealand Dollar",
       "symbol": "NZDUSD=X",
       "convention": "USD per 1 NZD",
-      "open": 0.5349310040473938,
-      "close": 0.5361642837524414,
-      "move": 0.0012332797050476074,
-      "pctMove": 0.0023054930368895388
+      "open": 0.5369992256164551,
+      "close": 0.5369992256164551,
+      "move": 0,
+      "pctMove": 0
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "US Dollar Index",
       "symbol": "DX-Y.NYB",
       "convention": "Index points",
-      "open": 106.0479965209961,
-      "close": 106.29399871826172,
-      "move": 0.246002197265625,
-      "pctMove": 0.002319725080491386
+      "open": 106.44100189208984,
+      "close": 106.12999725341797,
+      "move": -0.311004638671875,
+      "pctMove": -0.0029218499745724547
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "Gold",
       "symbol": "GC=F",
       "convention": "USD futures price",
-      "open": 3675.699951171875,
-      "close": 3673.60009765625,
-      "move": -2.099853515625,
-      "pctMove": -0.0005712799041052152
+      "open": 3677.89990234375,
+      "close": 3634.60009765625,
+      "move": -43.2998046875,
+      "pctMove": -0.011772969857039128
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "Silver",
       "symbol": "SI=F",
       "convention": "USD futures price",
-      "open": 42.54999923706055,
-      "close": 43.06999969482422,
-      "move": 0.5200004577636719,
-      "pctMove": 0.012220927546122251
+      "open": 43.040000915527344,
+      "close": 42.28499984741211,
+      "move": -0.7550010681152344,
+      "pctMove": -0.01754184600499986
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "WTI Crude",
       "symbol": "CL=F",
       "convention": "USD futures price",
-      "open": 78.69000244140625,
-      "close": 80.80999755859375,
-      "move": 2.1199951171875,
-      "pctMove": 0.026941098632778493
+      "open": 81.26000213623047,
+      "close": 81.80999755859375,
+      "move": 0.5499954223632812,
+      "pctMove": 0.006768341224520524
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "Brent Crude",
       "symbol": "BZ=F",
       "convention": "USD futures price",
-      "open": 87.29000091552734,
-      "close": 87.94000244140625,
-      "move": 0.6500015258789062,
-      "pctMove": 0.00744646029397944
+      "open": 88.43000030517578,
+      "close": 88.7300033569336,
+      "move": 0.3000030517578125,
+      "pctMove": 0.003392548351492497
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "Natural Gas",
       "symbol": "NG=F",
       "convention": "USD futures price",
-      "open": 3.927000045776367,
-      "close": 3.5820000171661377,
-      "move": -0.3450000286102295,
-      "pctMove": -0.08785332940886759
+      "open": 3.559999942779541,
+      "close": 3.4839999675750732,
+      "move": -0.07599997520446777,
+      "pctMove": -0.02134830798483922
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "Copper",
       "symbol": "HG=F",
       "convention": "USD futures price",
-      "open": 5.334000110626221,
-      "close": 5.464000225067139,
-      "move": 0.13000011444091797,
-      "pctMove": 0.024371974455331458
+      "open": 5.4644999504089355,
+      "close": 5.498499870300293,
+      "move": 0.03399991989135742,
+      "pctMove": 0.006221963619711168
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "Corn",
       "symbol": "ZC=F",
       "convention": "USD futures price",
-      "open": 441.5,
-      "close": 442,
-      "move": 0.5,
-      "pctMove": 0.0011325028312569874
+      "open": 443.25,
+      "close": 448.25,
+      "move": 5,
+      "pctMove": 0.011280315848843703
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "Wheat",
       "symbol": "ZW=F",
       "convention": "USD futures price",
-      "open": 552.5,
-      "close": 551.75,
-      "move": -0.75,
-      "pctMove": -0.0013574660633484115
+      "open": 554.75,
+      "close": 557.25,
+      "move": 2.5,
+      "pctMove": 0.0045065344749888325
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "Soybeans",
       "symbol": "ZS=F",
       "convention": "USD futures price",
-      "open": 1257.25,
-      "close": 1269.75,
-      "move": 12.5,
-      "pctMove": 0.009942334460131264
+      "open": 1275.5,
+      "close": 1292.75,
+      "move": 17.25,
+      "pctMove": 0.013524108192865647
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "Coffee",
       "symbol": "KC=F",
       "convention": "USD futures price",
-      "open": 272.1000061035156,
-      "close": 287.25,
-      "move": 15.149993896484375,
-      "pctMove": 0.055678035856863595
+      "open": 278.04998779296875,
+      "close": 287.79998779296875,
+      "move": 9.75,
+      "pctMove": 0.035065637216498136
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "asset": "Cocoa",
       "symbol": "CC=F",
       "convention": "USD futures price",
-      "open": 5472,
-      "close": 5595,
-      "move": 123,
-      "pctMove": 0.02247807017543857
+      "open": 5635,
+      "close": 5756,
+      "move": 121,
+      "pctMove": 0.02147293700088726
     }
   ],
   "calendarLines": [
@@ -245,54 +245,5 @@
       "Manufacturing improved versus previous reading."
     ]
   ],
-  "news": [
-    {
-      "source": "Reuters",
-      "title": "Bank of Japan raises rates to 31-year high, signals more hikes as yen risks mount",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNcUZ2RDNfcXZPbkpRem55UzRlSEpneTh0T3JTem02dnRpcXJRMmllY2FlZGc4RG9yeWhzenFocERYdUc5X1h0ZnhaU0hsay1lUFV0UHcxYnhLWFdWMWZBUWd2ZjNTQ09vcXRITVVVYm9pWGMzZW5kNDQzZXpYcmpzM3Q5RlhJTS1FU2NhVU5uTmFmQjFDVjBTWW0yMk5fUzQ?oc=5",
-      "publishedAt": "2026-12-18T13:26:28.000Z"
-    },
-    {
-      "source": "Reuters",
-      "title": "Most major central banks hiked in unison this year, but 2027 looks different",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQRlhWOVNvQ0hoWEM5NktGUEJOVFhvYnZRMUlPeEc1VHlOUV9SYXZOM0ZXb3JZMDN5c1B1V3d6MVhySEExM0xsVUV0Mm0wOEtSZHZXekVBZmYzc3FZMm1XdUw1bjZ2bVdVenctVy1pZ0E3VGlQdTV3U0FMYTladG1sZzZJVnR2Y2JBSUF2TVM1a3JENzA?oc=5",
-      "publishedAt": "2026-12-18T10:25:14.000Z"
-    },
-    {
-      "source": "Reuters",
-      "title": "French economic recovery on hold as central bank downgrades outlook",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOQXltTW0xYjUxMHVuYXlfUGUwd292TW5UbjR5c19Hc3hsTWRpcXFvMjNjQi1EWTVIdVRkd1pCODUwamE0dF9KWHRSallUbl9fUHd1eWZtWExZbmM3SVozZ085cVo2c054b2ZHVHhEekVGN2tfV1ZnbWtydm1hS0RPTGJrNGh4RXdMVTFPQ0FmdFE2TmxkRG9sNkRPdW9TRXFoWUhvWkx2bFh3ckd2VVRnZzR3?oc=5",
-      "publishedAt": "2026-12-18T09:57:47.000Z"
-    },
-    {
-      "source": "Reuters",
-      "title": "Global central banks enter 2027 at different hike speeds",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPUmZVdGhyQU9rUE94RkZRdjRaUGQ4MjRwSFlfcmVOMU82S24wVHdOTGRIbXc2YzY5T2gyRGhxd0JhejBaakJYUWE4elRaM2NoNzltUjhadXBIdnNrVDQ0NVFHenpBbkk0alZCMXRvUm9iUlpXcXlfOEtzRWIway1jLXAxbktsaUdQNlN1eF9vNW55T045X0tob1RlbTlDcXhNSGprVjUteEFpTTFCM0g4TllHM1dydw?oc=5",
-      "publishedAt": "2026-12-17T17:35:00.000Z"
-    },
-    {
-      "source": "Trading Economics",
-      "title": "UK Natural Gas - Price - Chart - Historical Data - News",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1odGd2VEJOZ1RGYWxreWdaZjZBQWMwMDhXdnNBa015Y0ZNQ04za2pCdkcxcEhsQXFLSFozSkppY003YlQyS0c5X0JMYW9mWW9MWnBmMUNzR3pfNEkxNlpfd0JQUQ?oc=5",
-      "publishedAt": "2021-10-06T19:27:05.000Z"
-    },
-    {
-      "source": "Trading Economics",
-      "title": "Bond Yields by Country - Quotes - Prices",
-      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE0xSktseFBBTWlIRnZaYXhUWFpZMnVyY3NRR0FNbFZUYVJmWXY0NDBmaG5jU2Q2UWJUMHhvZnNYczZuN3Z5Z095ZFRn?oc=5",
-      "publishedAt": "2017-05-26T14:26:34.000Z"
-    },
-    {
-      "source": "Trading Economics",
-      "title": "Copper - Price - Chart - Historical Data - News",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBIWV9VTlF3TENBTzBNOEJpTWJwdklxWFJPNExxNHJ2VVl0ZlBsamhabnRXTUNFcllpdGFZemdRTndRUTVwdFEzZ2NkUURFNkwyZXZfampxcWI?oc=5",
-      "publishedAt": "2017-05-26T14:04:27.000Z"
-    },
-    {
-      "source": "Trading Economics",
-      "title": "TRADING ECONOMICS | 20 million INDICATORS FROM 196 COUNTRIES",
-      "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFBXRHl2TzJMN19XNTFzNC1ZdUhxdFBnUW1DN0tON19YSm1mRV9EQXBycmNIWmsxdHl3NkhhY1hZTTB1Zmc?oc=5",
-      "publishedAt": "2017-02-03T11:33:17.000Z"
-    }
-  ]
+  "news": []
 }
