@@ -30,6 +30,15 @@ const utc = stamp => new Date(stamp).toISOString().replace('T',' ').slice(0,19) 
 
 export function startLab(attach) {
   const track = $('track'), topic = $('topic'), mode = $('mode'), pair = $('pair');
+  const diplomaUrl='https://www.acifma.com/sites/default/files/inline-files/ACI%20Diploma%20%28June%202025%29%20Syllabus_Final.pdf';
+  const originalTopics=[...topic.options].map(o=>o.text);
+  const diplomaTopics=['Foreign Exchange and Commodities','Interest Rates','Linear Derivatives','Option-Based Derivatives','Principles of Risk'];
+  function setTopics(){topic.replaceChildren(...(track.selectedIndex===2?diplomaTopics:originalTopics).map(n=>new Option(n,n)));}
+  const learning=document.createElement('nav');learning.className='desk-tabs';learning.setAttribute('aria-label','Learning pages');
+  for(const [name,url] of [['Diploma syllabus','diploma'],['Contract directory','contracts'],['Pricing lab','pricing'],['LAT practice','lat']]){
+    const a=document.createElement('a');a.href='/learn/'+url+'.html';a.textContent=name;learning.append(a);
+  }
+  document.querySelector('.workspace-nav').after(learning);
   const notes = new Map();
   let key, latest, captured = '', fields = {}, result = '';
   function clearResult() { result = ''; $('result').textContent = ''; $('status').textContent = ''; }
@@ -76,17 +85,24 @@ export function startLab(attach) {
     if (key !== undefined) notes.set(key,$('note').value);
     key = track.selectedIndex + '-' + topic.selectedIndex;
     $('note').value = notes.get(key) || '';
-    const [title, task] = lessons[track.selectedIndex][topic.selectedIndex];
+    const isDiploma=track.selectedIndex===2;
+    const diplomaTasks=[
+      ['Quote a forward or a product crack','Capture a dated FX quote or open the pricing lab for a two-sided gasoline crack. Record the venue or assessment, both units and both sides.'],
+      lessons[2][2], lessons[2][3],
+      ['Map the option exposure','Sketch a long call at expiry. Identify where delta changes most and what a rise in implied volatility does before expiry. Use the option drills on the syllabus page.'],
+      ['Review portfolio risk','Identify a liquidity shortfall or a counterparty exposure. Record a control and a stress scenario, then open the risk drills.']
+    ];
+    const [title, task] = isDiploma?diplomaTasks[topic.selectedIndex]:lessons[track.selectedIndex][topic.selectedIndex];
     $('task').textContent = title + ' · ' + task;
-    const evidence = [
+    const evidence = isDiploma?[[ '/learn/pricing.html','Practise commodity pricing'],['/learn/diploma.html','Review rates and repo'],['/learn/contracts.html?group=Rates%20and%20bonds','Compare rate futures'],['/learn/diploma.html','Study options'],['/learn/diploma.html','Study risk']][topic.selectedIndex]:[
       ['#macro-study','Open releases and news'], ['#chart-study','Replay the currency chart'],
       ['#macro-study','Compare published rates'], ['#trade-sheet-builder','Open the trade ticket'],
       track.selectedIndex === 2 ? ['/companies','Research company exposure'] : ['#trade-sheet-builder','Review settlement details']
     ][topic.selectedIndex];
     $('evidence').href=evidence[0]; $('evidence').textContent=evidence[1];
     const name = qualifications[track.selectedIndex];
-    $('source').href = 'https://acifma.com/sites/default/files/inline-files/' + encodeURIComponent('ACI '+name+' New Version Syllabus 8 Jul 2024_Final.pdf');
-    mode.value = ['spot',track.selectedIndex===2 ? 'forward':'spot','repo','swap',track.selectedIndex===2 ? 'forward':'spot'][topic.selectedIndex];
+    $('source').href = isDiploma?diplomaUrl:'https://acifma.com/sites/default/files/inline-files/' + encodeURIComponent('ACI '+name+' New Version Syllabus 8 Jul 2024_Final.pdf');
+    mode.value = (isDiploma?['forward','repo','swap','spot','repo']:['spot','spot','repo','swap','spot'])[topic.selectedIndex];
     worksheet();
   }
   const tape = [];
@@ -128,7 +144,7 @@ export function startLab(attach) {
     attach(['ACI '+track.value+' · '+topic.value,$('task').textContent,exercise,captured,inputs,result,note].filter(Boolean).join('\n'));
     $('status').textContent='Attached. Save the trade ticket to keep this exercise.';
   };
-  track.onchange = topic.onchange = lesson;
+  track.onchange=()=>{setTopics();lesson();};topic.onchange=lesson;setTopics();
   mode.onchange = worksheet; pair.onchange = worksheet;
   lesson(); startSpot(pair,updateQuote);
   const chartMarket = document.getElementById('plan-asset');
