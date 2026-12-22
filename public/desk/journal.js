@@ -1,4 +1,5 @@
 import {download,ticketPDF,excelStatement} from './exports.js';
+import {startReview} from './trade-review.js';
 const $=id=>document.getElementById(id),status=s=>{$('ticket-status').textContent=s;};
 function dbRequest(req){return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
 export function startJournal(){
@@ -20,7 +21,11 @@ export function startJournal(){
   const fields=[...$('trade-sheet-builder').querySelectorAll('label input:not([type=file]),label select,label textarea')].filter(el=>el.id);
   const label=el=>el.parentElement.firstChild.textContent.trim();
   let id=crypto.randomUUID(),version=0,images={},dirty=false,saving=false;
-  const pending=new Set(),stages=['entry','management','exit'];
+  const before=document.createElement('label');
+  before.innerHTML='Pre-entry plan chart<input id="trade-image-before" type="file" accept="image/*"><span id="trade-preview-before">Add image</span>';
+  $('trade-image-entry').closest('label').before(before);
+  const pending=new Set(),stages=['before','entry','management','exit'];
+  const review=startReview({firstCheck:()=>evidence[0].value,getImage:()=>images.entry,changed:()=>{dirty=true;},busy:()=>saving||pending.size>0,ticketKey:()=>id});
   $('trade-sheet-builder').addEventListener('input',()=>{dirty=true;});
   function preview(stage){const box=$('trade-preview-'+stage);box.replaceChildren();if(images[stage]){const im=new Image();im.src=images[stage];im.alt=stage+' chart';box.append(im);}else box.textContent='Add image';}
   for(const stage of stages){
@@ -33,7 +38,7 @@ export function startJournal(){
       try{if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>16e6)throw Error('Choose a JPEG, PNG or WebP under 16 MB.');
         const img=await createImageBitmap(file);const ratio=Math.min(1,1800/Math.max(img.width,img.height));
         const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(img.width*ratio));cv.height=Math.max(1,Math.round(img.height*ratio));const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height);img.close();
-        images[stage]=cv.toDataURL('image/jpeg',.86);dirty=true;preview(stage);
+        images[stage]=cv.toDataURL('image/jpeg',.86);dirty=true;preview(stage);if(stage==='entry')review.replaceEntry();
       }catch(e){status(e.message);}finally{pending.delete(stage);input.disabled=false;}
     }
     input.onchange=()=>addImage(input.files[0]);
@@ -51,19 +56,20 @@ export function startJournal(){
     if(!asset||!date||!time||!entry||!Number.isFinite(Number(entry))||Number(entry)<=0)throw Error('Enter an instrument, entry date, time and positive entry price.');
     if(out.some(Boolean)&&!out.every(Boolean))throw Error('Complete exit date, time, price and realised P&L to close this trade.');
     if(out[0]&&(!Number.isFinite(Number(out[2]))||Number(out[2])<=0||!Number.isFinite(Number(out[3]))||out[0]+'T'+out[1]<date+'T'+time))throw Error('Check exit chronology, exit price and net P&L.');
-    return {id,version,asset,side,at:date+'T'+time,status:out[0]?'Closed':'Open',pnl:out[0]?Number(out[3]):null,fields:fieldsByName,checks:evidence.map(el=>el.value),values:Object.fromEntries(fields.map(el=>[el.id,el.value])),images:{...images}};
+    const evaluation=review.snapshot();fieldsByName['Trade plan review']=evaluation.text;
+    return {id,version,review:evaluation.state,asset,side,at:date+'T'+time,status:out[0]?'Closed':'Open',pnl:out[0]?Number(out[3]):null,fields:fieldsByName,checks:evidence.map(el=>el.value),values:Object.fromEntries(fields.map(el=>[el.id,el.value])),images:{...images}};
   }
   function init(){
     id=crypto.randomUUID();version=0;images={};fields.forEach(el=>el.value=el.tagName==='SELECT'?'Buy':'');
     const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).split(' ');
     $('trade-date').value=now[0];$('trade-time').value=now[1];$('trade-chart-period').value='4H';$('ticket-symbol').value=$('plan-asset').selectedOptions[0]?.textContent||'GBP/USD';
-    stages.forEach(s=>{$('trade-image-'+s).value='';preview(s);});evidence.forEach(el=>el.value='Unassessed');assess();dirty=false;status('New ticket · London times');}
+    stages.forEach(s=>{$('trade-image-'+s).value='';preview(s);});evidence.forEach(el=>el.value='Unassessed');assess();review.restore(null);dirty=false;status('New ticket · London times');}
   async function render(){const trades=(await all()).sort((a,b)=>b.at.localeCompare(a.at));const closed=trades.filter(t=>t.status==='Closed');
     $('journal-totals').textContent=trades.length+' trades · '+closed.length+' closed · Net realised '+closed.reduce((v,t)=>v+t.pnl,0).toLocaleString('en-GB',{style:'currency',currency:'GBP'});
     const tbody=$('ticket-list');tbody.replaceChildren();
     for(const t of trades){const tr=tbody.insertRow();for(const v of [t.at.replace('T',' '),t.asset,t.side,t.status,t.pnl===null?'—':t.pnl.toFixed(2)])tr.insertCell().textContent=v;
       const b=document.createElement('button');b.textContent='Open ticket';tr.insertCell().append(b);b.onclick=()=>{if(pending.size||saving||(dirty&&!confirm('Discard unsaved ticket edits?')))return;
-        id=t.id;version=t.version;images={...t.images};fields.forEach(el=>el.value=t.values[el.id]??'');stages.forEach(s=>{$('trade-image-'+s).value='';preview(s);});evidence.forEach((el,i)=>el.value=t.checks?.[i]||'Unassessed');assess();dirty=false;status('Saved ticket · '+id);location.hash='trade-sheet-builder';};}
+        id=t.id;version=t.version;images={...t.images};fields.forEach(el=>el.value=t.values[el.id]??'');stages.forEach(s=>{$('trade-image-'+s).value='';preview(s);});evidence.forEach((el,i)=>el.value=t.checks?.[i]||'Unassessed');assess();review.restore(t.review);dirty=false;status('Saved ticket · '+id);location.hash='trade-sheet-builder';};}
     if(!trades.length)tbody.insertRow().insertCell().textContent='No trades logged yet.';
   }
   $('save-ticket').onclick=async()=>{if(saving)return;saving=true;try{const t=snapshot(),conn=await db;
