@@ -1,88 +1,88 @@
 {
-  "date": "2026-12-29",
-  "filename": "macro_daily_export_2026-12-29.xlsx",
-  "href": "/daily_exports/macro_daily_export_2026-12-29.xlsx",
-  "generatedAt": "2026-12-29T22:09:04.524Z",
+  "date": "2026-12-30",
+  "filename": "macro_daily_export_2026-12-30.xlsx",
+  "href": "/daily_exports/macro_daily_export_2026-12-30.xlsx",
+  "generatedAt": "2026-12-30T23:36:50.793Z",
   "assets": [
     {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "asset": "Australian Dollar",
       "symbol": "AUDUSD=X",
       "convention": "USD per 1 AUD",
-      "open": 0.6511688828468323,
-      "close": 0.6509145498275757,
-      "move": -0.0002543330192565918,
-      "pctMove": -0.0003905791968201733
+      "open": 0.6475845575332642,
+      "close": 0.6473329663276672,
+      "move": -0.00025159120559692383,
+      "pctMove": -0.00038850711103310953
     },
     {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "asset": "Canadian Dollar",
       "symbol": "CAD=X",
       "convention": "USD per 1 CAD",
-      "open": 0.6970098219081197,
-      "close": 0.6945891469286571,
-      "move": -0.0024206749794625226,
-      "pctMove": -0.0034729424225841132
+      "open": 0.6934331646002401,
+      "close": 0.6932985992879079,
+      "move": -0.00013456531233213553,
+      "pctMove": -0.00019405664338212336
     },
     {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "asset": "Swiss Franc",
       "symbol": "CHF=X",
       "convention": "USD per 1 CHF",
-      "open": 1.1572065199750228,
-      "close": 1.1529371308597376,
-      "move": -0.004269389115285183,
-      "pctMove": -0.003689392551449955
+      "open": 1.152644765942338,
+      "close": 1.1509731144182345,
+      "move": -0.0016716515241035346,
+      "pctMove": -0.0014502746843576553
     },
     {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "asset": "Euro",
       "symbol": "EURUSD=X",
       "convention": "USD per 1 EUR",
-      "open": 1.067463755607605,
-      "close": 1.062134861946106,
-      "move": -0.0053288936614990234,
-      "pctMove": -0.004992107351191377
+      "open": 1.06022047996521,
+      "close": 1.0601080656051636,
+      "move": -0.00011241436004638672,
+      "pctMove": -0.00010602922898650391
     },
     {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "asset": "British Pound",
       "symbol": "GBPUSD=X",
       "convention": "USD per 1 GBP",
-      "open": 1.2774654626846313,
-      "close": 1.274128794670105,
-      "move": -0.003336668014526367,
-      "pctMove": -0.0026119438153061614
+      "open": 1.2704219818115234,
+      "close": 1.2701799869537354,
+      "move": -0.00024199485778808594,
+      "pctMove": -0.00019048384021425058
     },
     {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "asset": "Japanese Yen",
       "symbol": "JPY=X",
       "convention": "USD per 1 JPY",
-      "open": 0.006147906418162516,
-      "close": 0.006149532080625155,
-      "move": 0.0000016256624626393226,
-      "pctMove": 0.000264425375415156
+      "open": 0.006158393705688621,
+      "close": 0.006157104627561687,
+      "move": -0.0000012890781269344134,
+      "pctMove": -0.00020932051254596296
     },
     {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "asset": "New Zealand Dollar",
       "symbol": "NZDUSD=X",
       "convention": "USD per 1 NZD",
-      "open": 0.5379525423049927,
-      "close": 0.5367398262023926,
-      "move": -0.0012127161026000977,
-      "pctMove": -0.002254318006201683
+      "open": 0.5349023938179016,
+      "close": 0.5348451733589172,
+      "move": -0.000057220458984375,
+      "pctMove": -0.00010697364537104459
     },
     {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "asset": "US Dollar Index",
       "symbol": "DX-Y.NYB",
       "convention": "Index points",
-      "open": 106.35900115966797,
-      "close": 106.8010025024414,
-      "move": 0.4420013427734375,
-      "pctMove": 0.004155749282657384
+      "open": 106.77100372314453,
+      "close": 106.98100280761719,
+      "move": 0.20999908447265625,
+      "pctMove": 0.0019668175548595013
     },
     {
       "date": "2026-12-29",
@@ -92,7 +92,8 @@
       "open": 3609.199951171875,
       "close": 3556.10009765625,
       "move": -53.099853515625,
-      "pctMove": -0.014712361252909756
+      "pctMove": -0.014712361252909756,
+      "stale": true
     },
     {
       "date": "2026-12-29",
@@ -102,7 +103,8 @@
       "open": 42.119998931884766,
       "close": 41.400001525878906,
       "move": -0.7199974060058594,
-      "pctMove": -0.017093955941694494
+      "pctMove": -0.017093955941694494,
+      "stale": true
     },
     {
       "date": "2026-12-29",
@@ -112,7 +114,8 @@
       "open": 80.12000274658203,
       "close": 78.76000213623047,
       "move": -1.3600006103515625,
-      "pctMove": -0.016974545228776616
+      "pctMove": -0.016974545228776616,
+      "stale": true
     },
     {
       "date": "2026-12-29",
@@ -122,7 +125,8 @@
       "open": 87.97000122070312,
       "close": 86.93000030517578,
       "move": -1.0400009155273438,
-      "pctMove": -0.011822222360985846
+      "pctMove": -0.011822222360985846,
+      "stale": true
     },
     {
       "date": "2026-12-29",
@@ -132,7 +136,8 @@
       "open": 2.752000093460083,
       "close": 2.7939999103546143,
       "move": 0.04199981689453125,
-      "pctMove": 0.015261560853264688
+      "pctMove": 0.015261560853264688,
+      "stale": true
     },
     {
       "date": "2026-12-29",
@@ -142,7 +147,8 @@
       "open": 5.484000205993652,
       "close": 5.441500186920166,
       "move": -0.04250001907348633,
-      "pctMove": -0.007749820838269916
+      "pctMove": -0.007749820838269916,
+      "stale": true
     },
     {
       "date": "2026-12-29",
@@ -152,7 +158,8 @@
       "open": 438,
       "close": 445.25,
       "move": 7.25,
-      "pctMove": 0.016552511415525162
+      "pctMove": 0.016552511415525162,
+      "stale": true
     },
     {
       "date": "2026-12-29",
@@ -162,7 +169,8 @@
       "open": 539.5,
       "close": 548.25,
       "move": 8.75,
-      "pctMove": 0.01621872103799804
+      "pctMove": 0.01621872103799804,
+      "stale": true
     },
     {
       "date": "2026-12-29",
@@ -172,27 +180,28 @@
       "open": 1254.5,
       "close": 1260.25,
       "move": 5.75,
-      "pctMove": 0.004583499402152302
+      "pctMove": 0.004583499402152302,
+      "stale": true
     },
     {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "asset": "Coffee",
       "symbol": "KC=F",
       "convention": "USD futures price",
-      "open": 281.3500061035156,
-      "close": 282.04998779296875,
-      "move": 0.699981689453125,
-      "pctMove": 0.0024879391301508846
+      "open": 275.29998779296875,
+      "close": 283.6000061035156,
+      "move": 8.300018310546875,
+      "pctMove": 0.03014899628978074
     },
     {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "asset": "Cocoa",
       "symbol": "CC=F",
       "convention": "USD futures price",
-      "open": 5712,
-      "close": 5488,
-      "move": -224,
-      "pctMove": -0.039215686274509776
+      "open": 5560,
+      "close": 5251,
+      "move": -309,
+      "pctMove": -0.05557553956834538
     }
   ],
   "calendarLines": [
@@ -248,39 +257,39 @@
   "news": [
     {
       "source": "Reuters",
-      "title": "Israel central bank chief to step down nearly two years early",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTThmc2ZfRFFUeHhhR01pbnRjRTVDOGxyUkp0bmROUEJZWlBWaVczbTZhb3hUZ0txVnRIa2lQZHNfWVE5T2laNXFsNnhiU2x3WXNrdU1wbEZPcHZjLU1OS05Nem1MVHU1ZGNDRU5tdmdjZks0X2tGSGlOZkhCRG1VaDJhZWlJdHVhdVJEZ3JxX1ZNMVp5OWdpeVQ4cTBSMGt4MDlCT0Vuaw?oc=5",
-      "publishedAt": "2026-12-28T16:35:12.000Z"
+      "title": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOEVIUWxKaG53UXROWGlEUllCOU5lZWZiX1JVbGFTZHVxN21rNGRUR0gxd0g3c3hHWEUtcmU3SWFEQi16VUNJNmJQSWFCSllxRFdrTmRRekhsd0xwRWM0THo2RUgwaTJzSVJwa2FyTWc0WC1kSTB5LTJpZEZQS19iR0I0TFE2Q1E1TTNUNTVCMlg0OE5VbV9iSkplY3dlczVqdVdOaGMwbUtYVjdhNHB4NHZGMlk?oc=5",
+      "publishedAt": "2026-12-30T20:50:41.000Z"
+    },
+    {
+      "source": "Reuters",
+      "title": "Wall St Week Ahead Investors eye Fed minutes to close out volatile US stocks year",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaEVOMlNKclRQcGxOSU1fTkhrQmRvc2FiQ2FiQ2c1TTNUUy1JcUR5QndOMHZhSFFjQ2JUNXFJMUhRQjdSVG50WjJySFVQcy1sUzZXRTU1NUJqQ0ZXazhSN0p1NXRTLV9VS2ZiLXBEMTdUbF90cTlXWEFfc0RXaXFBdGJIX2FqZ3BUcFc1emlKd0E1MEtVbnpaVTZpTEJqR1d1clZWaXBIUmZhNGJDS2N3QUJxMFg4SmNlWnBTSnpkOHY?oc=5",
+      "publishedAt": "2026-12-28T01:28:00.000Z"
     },
     {
       "source": "Reuters",
       "title": "Bank of Japan debated inflationary impact of weak yen, December summary shows",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQdTM2TEZzNWpBaDE1bkJ0azZRUDNrUzJ1QkxVVGQwcVFVeU5QcDFnQU5LcmlhbFJsZlVVa2oyemQ0SG15TXA4NXlEQUNXMHBKS09rVE1ZbzJIbmQ5bFk5WHZKT0FhZEx1YW1leXZ4SThQbDk0eDJuZ2gxdUtjSmtfYV9uQ0MzWkU1T2p5VUxMaU91X0VhdzN1N1ZPVWNEQ25Xdmd0MC1IMGZZek5rdzZ1U1dYcGdDWjA?oc=5",
-      "publishedAt": "2026-12-28T02:13:44.000Z"
+      "publishedAt": "2026-12-28T00:15:00.000Z"
     },
     {
       "source": "Reuters",
-      "title": "Core inflation in Japan's capital hits 1-1/2 year high, cements case for more BOJ hikes",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQSEJJOVlfaHZPS0tDRkdlWGp1a3NITDVWRGtrUFVJUEhhNVRNUHlpclNvalF4WkdySzdrWDVScjg2M3V1RlVYSlAxSUNkeFZZSFJfOGpLanY5NTltd2FaRlJkOS1Mc29xTjc3WS02VlVPTmx3VVJkWDZqVW9hMnV2eVdCTlhLUVk0REpNSW03NUpTbHZRc2lSd2NxdGlRc01wSGh1dU5nUUlfNDFLNUlvWmF0SjJYRWhQZ3c?oc=5",
-      "publishedAt": "2026-12-24T23:40:00.000Z"
+      "title": "Israel central bank chief to step down nearly two years early",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTThmc2ZfRFFUeHhhR01pbnRjRTVDOGxyUkp0bmROUEJZWlBWaVczbTZhb3hUZ0txVnRIa2lQZHNfWVE5T2laNXFsNnhiU2x3WXNrdU1wbEZPcHZjLU1OS05Nem1MVHU1ZGNDRU5tdmdjZks0X2tGSGlOZkhCRG1VaDJhZWlJdHVhdVJEZ3JxX1ZNMVp5OWdpeVQ4cTBSMGt4MDlCT0Vuaw?oc=5",
+      "publishedAt": "2026-12-27T13:05:00.000Z"
     },
     {
       "source": "Trading Economics",
-      "title": "Week Ahead - Dec 28th",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE80N1dFcDl2VGI4c095ZU1tNlBCTzNzQ0xPUUVROUQxTFlqTURWZXRGcHlJaTZmSURSU2tld290UkVGenFFczRIeEZJT2xQSWZERXl5R2JCZjBiMVBJdjd3N3R1M3ZveE0?oc=5",
-      "publishedAt": "2026-12-24T17:55:23.000Z"
-    },
-    {
-      "source": "Reuters",
-      "title": "ECB likely to pause rate hikes at next meeting, Stournaras says",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdkc3ejIyYk85alpraENzbFh5QWhtVE5SbWxTbjVFSHNtMjRPSjd5Mk9UNWZJcHlGdlNqb2ZwY2tPTjVmSU1RMUM4bXBUc1huRElWaFYwUkhqUV8zdlVvN1NwNTZEUi1PUlM0eVdMT0Z2RllHeF9JUGdqVHM3d3M1MU8wMHdSTGJFZ1B1cW9YNmZ5QUNJN0tMTzVPZ0dfMU9ydXhvSW9Sa3RPb0phYkE?oc=5",
-      "publishedAt": "2026-12-24T10:01:22.000Z"
+      "title": "UK Natural Gas - Price - Chart - Historical Data - News",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1odGd2VEJOZ1RGYWxreWdaZjZBQWMwMDhXdnNBa015Y0ZNQ04za2pCdkcxcEhsQXFLSFozSkppY003YlQyS0c5X0JMYW9mWW9MWnBmMUNzR3pfNEkxNlpfd0JQUQ?oc=5",
+      "publishedAt": "2021-10-06T19:27:05.000Z"
     },
     {
       "source": "Trading Economics",
-      "title": "US 10 Year Treasury Note Yield - Quote - Chart - Historical Data - News",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9VM1hYcFJIeTFKdlZWMzlvcG1qdVVOM245dG5kUERwTkF3S0ZUa3FUZ1NXXzFralhXRkJwdWFDcDNPUGxoV1l2am5icHNQTlhzMXpmMjM1ekY1QXBwWVVYS2NzYzJkZlY4SEdBRnE3UGhfUQ?oc=5",
-      "publishedAt": "2017-05-26T16:20:54.000Z"
+      "title": "Copper - Price - Chart - Historical Data - News",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBIWV9VTlF3TENBTzBNOEJpTWJwdklxWFJPNExxNHJ2VVl0ZlBsamhabnRXTUNFcllpdGFZemdRTndRUTVwdFEzZ2NkUURFNkwyZXZfampxcWI?oc=5",
+      "publishedAt": "2017-05-26T14:04:27.000Z"
     },
     {
       "source": "Trading Economics",
